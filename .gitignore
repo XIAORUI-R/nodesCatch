@@ -1,0 +1,12 @@
+# 个人订阅与结果，切勿提交
+nodeConfig.json
+nodeConfig.json.bak
+订阅缓存.txt
+测速结果_*.md
+测速结果_*.csv
+*.bak*
+# 内核与数据文件（自行下载 mihomo）
+clash-nodes.exe
+geoip.dat
+geosite.dat
+nodesCatch.exe
