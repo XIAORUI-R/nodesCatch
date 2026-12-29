@@ -585,7 +585,9 @@ function Save-UiSettings {
 function Load-LatestResult {
     # 启动时载入最近一份测速结果 csv 填充表格（历史数据，无节点配置，不能直接测速）
     try {
-        $latest = Get-ChildItem -LiteralPath $Root -Filter '测速结果_*.csv' -File -ErrorAction SilentlyContinue |
+        $resultDir = Join-Path $Root '测速结果'
+        $searchDirs = @($resultDir, $Root) | Where-Object { Test-Path -LiteralPath $_ }
+        $latest = Get-ChildItem -LiteralPath $searchDirs -Filter '测速结果_*.csv' -File -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if (-not $latest) { return }
         $rows = @(Import-Csv -LiteralPath $latest.FullName -Encoding UTF8)
@@ -1012,11 +1014,13 @@ try {
     if ($results.Count -gt 0) {
         $md = "# 订阅测速结果 $stamp`r`n`r`n节点总数: $($results.Count)   延迟可用: $available   完成测速: $measured`r`n`r`n| 节点 | 协议 | 延迟(ms) | 速度(MB/s) | 状态 |`r`n|---|---|---|---|---|`r`n"
         foreach ($r in $sorted) { $md += "| $(ConvertTo-MdCell $r.节点) | $($r.协议) | $($r.延迟ms) | $($r.速度MBps) | $($r.状态) |`r`n" }
-        $mdPath = Join-Path $Root "测速结果_$stamp.md"
+        $resultDir = Join-Path $Root '测速结果'
+        if (-not (Test-Path -LiteralPath $resultDir)) { [void](New-Item -ItemType Directory -Path $resultDir -Force) }
+        $mdPath = Join-Path $resultDir "测速结果_$stamp.md"
         [IO.File]::WriteAllText($mdPath, $md, (New-Object Text.UTF8Encoding($false)))
-        $csvPath = Join-Path $Root "测速结果_$stamp.csv"
+        $csvPath = Join-Path $resultDir "测速结果_$stamp.csv"
         @($results | Select-Object 节点, 协议, 服务器, 端口, 延迟ms, 速度MBps, 状态) | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
-        Remove-OldResultFiles $Root 20
+        Remove-OldResultFiles $resultDir 20
     }
 
     # 成功结束：先停内核，再删含凭据的临时目录
@@ -1431,6 +1435,8 @@ function Export-Results {
     $dlg.Title = '导出测速结果'
     $dlg.FileName = ('测速结果_{0}.csv' -f (Get-Date -Format 'yyyyMMdd_HHmmss'))
     $dlg.Filter = 'CSV 文件 (*.csv)|*.csv|Markdown 文件 (*.md)|*.md'
+    $resultDir = Join-Path $Root '测速结果'
+    if (Test-Path -LiteralPath $resultDir) { $dlg.InitialDirectory = $resultDir }
     if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
     $path = $dlg.FileName
     $rows = @($doneNodes | ForEach-Object {
