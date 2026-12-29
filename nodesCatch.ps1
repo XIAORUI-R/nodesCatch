@@ -18,8 +18,377 @@ $Core = Join-Path $Root 'clash-nodes.exe'
 $CoreLib = Join-Path $Root 'nodescatch_core.ps1'
 $ConfigPath = Join-Path $Root 'nodeConfig.json'
 
+# ---------- 界面多语言 ----------
+$script:LangCode = 'zh-CN'
+$script:LangTable = @{
+    'zh-CN' = @{ Title = '节点自动测速工具(nodesCatch) - V2.2'; AppTitle = '节点自动测速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '订阅链接'; Show = '显示'; Hide = '隐藏'; Fetch = '拉取节点'; Filter = '筛选'; SelectAll = '全选'; SkipSpeed = '仅测延迟'; Size = '测速大小'; Timeout = '延迟超时'; Sec = '秒'; TopN = '测速前'; TopUnit = '名'; Start = '开始测速'; Stop = '停止'; Export = '导出结果'; ColSel = '选'; ColName = '节点名称'; ColProto = '协议'; ColServer = '服务器'; ColPort = '端口'; ColDelay = '延迟(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状态'; CopyNode = '复制此节点'; Ready = '就绪' }
+    'zh-TW' = @{ Title = '節點自動測速工具(nodesCatch) - V2.2'; AppTitle = '節點自動測速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 內核  ·  支援 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '訂閱連結'; Show = '顯示'; Hide = '隱藏'; Fetch = '拉取節點'; Filter = '篩選'; SelectAll = '全選'; SkipSpeed = '僅測延遲'; Size = '測速大小'; Timeout = '延遲逾時'; Sec = '秒'; TopN = '測速前'; TopUnit = '名'; Start = '開始測速'; Stop = '停止'; Export = '匯出結果'; ColSel = '選'; ColName = '節點名稱'; ColProto = '協議'; ColServer = '伺服器'; ColPort = '連接埠'; ColDelay = '延遲(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '狀態'; CopyNode = '複製此節點'; Ready = '就緒' }
+    'en' = @{ Title = 'Node Speed Test (nodesCatch) - V2.2'; AppTitle = 'Node Speed Test'; SubTitle = 'nodesCatch V2.2  ·  mihomo core  ·  Supports VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Subscription URL'; Show = 'Show'; Hide = 'Hide'; Fetch = 'Fetch Nodes'; Filter = 'Filter'; SelectAll = 'Select All'; SkipSpeed = 'Latency Only'; Size = 'Test Size'; Timeout = 'Latency Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodes'; Start = 'Start Test'; Stop = 'Stop'; Export = 'Export Results'; ColSel = 'Sel'; ColName = 'Node Name'; ColProto = 'Protocol'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latency (ms)'; ColSpeed = 'Speed (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copy This Node'; Ready = 'Ready' }
+    'ja' = @{ Title = 'ノード自動速度テスト (nodesCatch) - V2.2'; AppTitle = 'ノード自動速度テスト'; SubTitle = 'nodesCatch V2.2  ·  mihomo コア  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 対応'; Url = 'サブスクリプションURL'; Show = '表示'; Hide = '非表示'; Fetch = 'ノード取得'; Filter = 'フィルター'; SelectAll = 'すべて選択'; SkipSpeed = '遅延のみ'; Size = 'テストサイズ'; Timeout = '遅延タイムアウト'; Sec = '秒'; TopN = '速度テスト上位'; TopUnit = '件'; Start = 'テスト開始'; Stop = '停止'; Export = '結果をエクスポート'; ColSel = '選択'; ColName = 'ノード名'; ColProto = 'プロトコル'; ColServer = 'サーバー'; ColPort = 'ポート'; ColDelay = '遅延(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状態'; CopyNode = 'このノードをコピー'; Ready = '準備完了' }
+    'ko' = @{ Title = '노드 자동 속도 테스트 (nodesCatch) - V2.2'; AppTitle = '노드 자동 속도 테스트'; SubTitle = 'nodesCatch V2.2  ·  mihomo 코어  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 지원'; Url = '구독 링크'; Show = '표시'; Hide = '숨기기'; Fetch = '노드 가져오기'; Filter = '필터'; SelectAll = '모두 선택'; SkipSpeed = '지연만 측정'; Size = '테스트 크기'; Timeout = '지연 제한 시간'; Sec = '초'; TopN = '속도 측정 상위'; TopUnit = '개'; Start = '테스트 시작'; Stop = '중지'; Export = '결과 내보내기'; ColSel = '선택'; ColName = '노드 이름'; ColProto = '프로토콜'; ColServer = '서버'; ColPort = '포트'; ColDelay = '지연(ms)'; ColSpeed = '속도(MB/s)'; ColStatus = '상태'; CopyNode = '이 노드 복사'; Ready = '준비 완료' }
+    'de' = @{ Title = 'Knoten-Geschwindigkeitstest (nodesCatch) - V2.2'; AppTitle = 'Knoten-Geschwindigkeitstest'; SubTitle = 'nodesCatch V2.2  ·  mihomo-Kern  ·  Unterstützt VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Abo-Link'; Show = 'Anzeigen'; Hide = 'Ausblenden'; Fetch = 'Knoten laden'; Filter = 'Filter'; SelectAll = 'Alle auswählen'; SkipSpeed = 'Nur Latenz'; Size = 'Testgröße'; Timeout = 'Latenz-Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'Knoten'; Start = 'Test starten'; Stop = 'Stopp'; Export = 'Ergebnisse exportieren'; ColSel = 'Ausw.'; ColName = 'Knotenname'; ColProto = 'Protokoll'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latenz (ms)'; ColSpeed = 'Geschwindigkeit (MB/s)'; ColStatus = 'Status'; CopyNode = 'Diesen Knoten kopieren'; Ready = 'Bereit' }
+    'fr' = @{ Title = 'Test de vitesse des nœuds (nodesCatch) - V2.2'; AppTitle = 'Test de vitesse des nœuds'; SubTitle = 'nodesCatch V2.2  ·  noyau mihomo  ·  Prend en charge VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Lien d''abonnement'; Show = 'Afficher'; Hide = 'Masquer'; Fetch = 'Récupérer les nœuds'; Filter = 'Filtre'; SelectAll = 'Tout sélectionner'; SkipSpeed = 'Latence uniquement'; Size = 'Taille du test'; Timeout = 'Délai de latence'; Sec = 's'; TopN = 'Top'; TopUnit = 'nœuds'; Start = 'Démarrer le test'; Stop = 'Arrêter'; Export = 'Exporter les résultats'; ColSel = 'Sél.'; ColName = 'Nom du nœud'; ColProto = 'Protocole'; ColServer = 'Serveur'; ColPort = 'Port'; ColDelay = 'Latence (ms)'; ColSpeed = 'Vitesse (Mo/s)'; ColStatus = 'État'; CopyNode = 'Copier ce nœud'; Ready = 'Prêt' }
+    'es' = @{ Title = 'Prueba de velocidad de nodos (nodesCatch) - V2.2'; AppTitle = 'Prueba de velocidad de nodos'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Compatible con VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Enlace de suscripción'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Obtener nodos'; Filter = 'Filtro'; SelectAll = 'Seleccionar todo'; SkipSpeed = 'Solo latencia'; Size = 'Tamaño'; Timeout = 'Límite latencia'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodos'; Start = 'Iniciar prueba'; Stop = 'Detener'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nombre del nodo'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Puerto'; ColDelay = 'Latencia (ms)'; ColSpeed = 'Velocidad (MB/s)'; ColStatus = 'Estado'; CopyNode = 'Copiar este nodo'; Ready = 'Listo' }
+    'pt' = @{ Title = 'Teste de velocidade de nós (nodesCatch) - V2.2'; AppTitle = 'Teste de velocidade de nós'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Suporta VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Link de assinatura'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Buscar nós'; Filter = 'Filtro'; SelectAll = 'Selecionar tudo'; SkipSpeed = 'Somente latência'; Size = 'Tamanho'; Timeout = 'Limite latência'; Sec = 's'; TopN = 'Top'; TopUnit = 'nós'; Start = 'Iniciar teste'; Stop = 'Parar'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nome do nó'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Porta'; ColDelay = 'Latência (ms)'; ColSpeed = 'Velocidade (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copiar este nó'; Ready = 'Pronto' }
+    'ru' = @{ Title = 'Тест скорости узлов (nodesCatch) - V2.2'; AppTitle = 'Тест скорости узлов'; SubTitle = 'nodesCatch V2.2  ·  ядро mihomo  ·  Поддерживает VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Ссылка подписки'; Show = 'Показать'; Hide = 'Скрыть'; Fetch = 'Получить узлы'; Filter = 'Фильтр'; SelectAll = 'Выбрать все'; SkipSpeed = 'Только задержка'; Size = 'Размер теста'; Timeout = 'Тайм-аут задержки'; Sec = 'с'; TopN = 'Топ'; TopUnit = 'узлов'; Start = 'Начать тест'; Stop = 'Стоп'; Export = 'Экспорт результатов'; ColSel = 'Выб.'; ColName = 'Имя узла'; ColProto = 'Протокол'; ColServer = 'Сервер'; ColPort = 'Порт'; ColDelay = 'Задержка (мс)'; ColSpeed = 'Скорость (МБ/с)'; ColStatus = 'Статус'; CopyNode = 'Копировать этот узел'; Ready = 'Готово' }
+}
+function T([string]$key) {
+    $tbl = $script:LangTable[$script:LangCode]
+    if ($tbl -and $tbl.ContainsKey($key)) { return [string]$tbl[$key] }
+    if ($script:LangTable['zh-CN'].ContainsKey($key)) { return [string]$script:LangTable['zh-CN'][$key] }
+    return $key
+}
+
+
+# 状态词内部保持中文（CSV 读写与逻辑比较不变），仅显示层翻译
+$script:StatusKeys = @{
+    '待测' = 'StPending'; '上次结果' = 'StLastResult'; '超时' = 'StTimeout'; '延迟超时' = 'StDelayTimeout'
+    '延迟可用' = 'StDelayOk'; '仅延迟' = 'StLatencyOnly'; '配置错误已剔除' = 'StConfigRemoved'
+    '未测速（延迟靠后）' = 'StNotTested'; '已停止' = 'StStopped'; '失败' = 'StFailed'; '测速失败' = 'StSpeedFailed'
+    '超时（部分）' = 'StPartialTimeout'; '完成' = 'StDone'; '测速中...' = 'StTesting'
+    '低速/超时（部分）' = 'StSlowPartial'; '跳过' = 'StSkipped'
+}
+function Get-StatusText([string]$status) {
+    if ($script:StatusKeys.ContainsKey($status)) { return (T $script:StatusKeys[$status]) }
+    if ($status -match '^低速 \(<(.+)\)$') { return ((T 'StSlow') -f $matches[1]) }
+    return $status
+}
+
+# 日志 / 状态 / 弹窗文案（与界面文案同一语言表）
+$script:LangTable['zh-CN'] += @{
+    StPending = '待测'; StLastResult = '上次结果'; StTimeout = '超时'
+    StDelayTimeout = '延迟超时'; StDelayOk = '延迟可用'; StLatencyOnly = '仅延迟'
+    StConfigRemoved = '配置错误已剔除'; StNotTested = '未测速（延迟靠后）'; StStopped = '已停止'
+    StFailed = '失败'; StSpeedFailed = '测速失败'; StPartialTimeout = '超时（部分）'
+    StDone = '完成'; StTesting = '测速中...'; StSlowPartial = '低速/超时（部分）'
+    StSlow = '低速 (<{0})'; StPartialSuffix = '（部分）'; StSkipped = '跳过'
+    LogListSep = '、'; LogCounts = '节点 {0} · 已选 {1} · 延迟可用 {2} · 已测速 {3}'; LogSubSaved = '订阅链接已保存到 nodeConfig.json（原文件备份为 nodeConfig.json.bak）'
+    LogSubSaveFail = '保存订阅链接失败：{0}'; LogLoadedLast = '已载入上次结果（{0}，{1} 个节点）；拉取订阅后将替换为最新节点。'; LogCompare = '与上次结果对比（{0} 个可比节点）：速度上升 {1}、下降 {2}、基本持平 {3}，平均变化 {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = '配置预检未通过，正在定位并剔除坏节点...（{0}）'; LogPreflightAnomaly = '预检结果异常（大半节点被判坏），已跳过剔除，按全部节点继续。'; LogRemovedBad = '已剔除 {0} 个配置异常节点：{1}'
+    LogMeasureStoppedThrow = '测速已停止'; LogCoreStartFail = '内核启动失败：{0}'; LogPhase1 = '阶段一：并发测延迟'
+    LogPhase1Log = '阶段一：{0} 个节点并发测延迟（8 并发，低延迟节点测 3 次取中位数）'; LogPhase2Log = '阶段二：延迟前 {0} 名测下载速度（每节点 {1} MB，低速自动早停；速度已扣除首字节等待时间）'; MdTitle = '订阅测速结果 {0}'
+    MdSummary = '节点总数: {0}   延迟可用: {1}   完成测速: {2}'; LogCoreReady = 'mihomo 内核已就绪（混合端口 {0}，控制端口 {1}，已启用随机鉴权）'; LogDelayFail = '[延迟 {0}/{1}] {2}  {3}'
+    LogDelayOk = '[延迟 {0}/{1}] {2}  {3}ms'; StatusPhase2 = '阶段二测速 [{0}/{1}]：{2}'; LogSpeedLine = '[测速] {0}  {1}ms  {2}'
+    LogSpeedOk = '[测速] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = '测速失败：{0}'; LogFetchThreadErr = '拉取线程异常：{0}'
+    LogFetchNoResult = '订阅拉取失败：没有返回结果。'; StatusFetchFailed = '订阅拉取失败'; LogFetchCancelled = '拉取已取消。'
+    StatusFetchCancelled = '拉取已取消'; LogFetchFailed = '订阅拉取失败：{0}'; StatusFetchFailedHint = '订阅拉取失败，请检查订阅链接或网络'
+    LogParsed = '解析完成：{0} 个节点  {1}'; LogParseSkipped = '解析跳过：信息节点 {0} 个，格式错误 {1} 个'; LogTraffic = '订阅流量：{0}'
+    StatusFetched = '共 {0} 个节点，已全部勾选。设置参数后点击「开始测速」。'; LogMeasureThreadErr = '测速线程异常：{0}'; LogMeasureStoppedSummary = '测速已停止：已测 {0} 个，延迟可用 {1}，完成测速 {2}'
+    LogMeasureDoneSummary = '测速结束：共 {0} 个，延迟可用 {1}，完成测速 {2}'; LogResultSaved = '结果已保存：{0}'; LogTempCleaned = '临时目录已清理（含节点凭据的配置已删除）。'
+    LogDiagDir = '诊断目录（已删除含凭据的配置）：{0}'; StatusMeasureDone = '测速完成，可按速度/延迟点击表头排序，或点击「导出结果」。'; StatusMeasureEnded = '测速结束'
+    MsgFillUrl = '请先填写订阅链接。'; MsgCoreNotFound = '找不到内核：{0}'; LogFetchStart = '开始拉取订阅：{0}'
+    StatusFetching = '正在拉取订阅并解析节点...'; MsgSelectNodes = '请先勾选要测速的节点。'; MsgHistoryOnly = '当前列表是上次测速的历史结果，没有节点配置。请先点击「拉取节点」再测速。'
+    LogMeasureStart = '开始测速：{0} 个节点，每个 {1} MB，延迟超时 {2}s{3}'; LogMeasureStartLatencyOnly = '，仅测延迟'; LogMeasureStartTop = '，测速前 {0} 名'
+    StatusCoreStarting = '正在启动 mihomo 内核...'; LogStopFetch = '已请求停止拉取...'; LogStopMeasure = '已请求停止，正在等待当前阶段收尾...'
+    StatusStopping = '正在停止...'; MsgNoResults = '还没有测速结果。'; DlgExportTitle = '导出测速结果'
+    DlgFilter = 'CSV 文件 (*.csv)|*.csv|Markdown 文件 (*.md)|*.md'; LogExported = '已导出结果：{0}'; LogCopyKindLink = '原始链接'
+    LogCopyKindYaml = 'YAML 配置块'; LogCopyNone = '该节点没有可复制的链接或配置（历史结果需先拉取订阅）。'; LogCopied = '已复制节点「{0}」的{1}到剪贴板。'
+    LogCopyFail = '复制失败：{0}'; LogStarted = '节点自动测速工具 V2.2 已启动（mihomo 内核）'; LogCoreVersion = '内核版本：{0}'
+    LogWorkDir = '工作目录：{0}'; StatusFillUrl = '请填写订阅链接后点击「拉取节点」。'; LogNoAutoFetch = '未自动拉取订阅：请填写订阅链接后点击「拉取节点」。'
+    MsgMissingCoreLib = '缺少核心库：{0}'; MsgAlreadyRunning = '节点自动测速工具已经在运行。'
+}
+$script:LangTable['zh-TW'] += @{
+    StPending = '待測'; StLastResult = '上次結果'; StTimeout = '逾時'
+    StDelayTimeout = '延遲逾時'; StDelayOk = '延遲可用'; StLatencyOnly = '僅延遲'
+    StConfigRemoved = '設定錯誤已剔除'; StNotTested = '未測速（延遲靠後）'; StStopped = '已停止'
+    StFailed = '失敗'; StSpeedFailed = '測速失敗'; StPartialTimeout = '逾時（部分）'
+    StDone = '完成'; StTesting = '測速中...'; StSlowPartial = '低速/逾時（部分）'
+    StSlow = '低速 (<{0})'; StPartialSuffix = '（部分）'; StSkipped = '跳過'
+    LogListSep = '、'; LogCounts = '節點 {0} · 已選 {1} · 延遲可用 {2} · 已測速 {3}'; LogSubSaved = '訂閱連結已儲存到 nodeConfig.json（原檔案備份為 nodeConfig.json.bak）'
+    LogSubSaveFail = '儲存訂閱連結失敗：{0}'; LogLoadedLast = '已載入上次結果（{0}，{1} 個節點）；拉取訂閱後將替換為最新節點。'; LogCompare = '與上次結果對比（{0} 個可比節點）：速度上升 {1}、下降 {2}、基本持平 {3}，平均變化 {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = '設定預檢未通過，正在定位並剔除壞節點...（{0}）'; LogPreflightAnomaly = '預檢結果異常（大半節點被判壞），已跳過剔除，按全部節點繼續。'; LogRemovedBad = '已剔除 {0} 個設定異常節點：{1}'
+    LogMeasureStoppedThrow = '測速已停止'; LogCoreStartFail = '內核啟動失敗：{0}'; LogPhase1 = '階段一：並發測延遲'
+    LogPhase1Log = '階段一：{0} 個節點並發測延遲（8 並發，低延遲節點測 3 次取中位數）'; LogPhase2Log = '階段二：延遲前 {0} 名測下載速度（每節點 {1} MB，低速自動早停；速度已扣除首字節等待時間）'; MdTitle = '訂閱測速結果 {0}'
+    MdSummary = '節點總數: {0}   延遲可用: {1}   完成測速: {2}'; LogCoreReady = 'mihomo 內核已就緒（混合連接埠 {0}，控制連接埠 {1}，已啟用隨機鑑權）'; LogDelayFail = '[延遲 {0}/{1}] {2}  {3}'
+    LogDelayOk = '[延遲 {0}/{1}] {2}  {3}ms'; StatusPhase2 = '階段二測速 [{0}/{1}]：{2}'; LogSpeedLine = '[測速] {0}  {1}ms  {2}'
+    LogSpeedOk = '[測速] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = '測速失敗：{0}'; LogFetchThreadErr = '拉取執行緒異常：{0}'
+    LogFetchNoResult = '訂閱拉取失敗：沒有返回結果。'; StatusFetchFailed = '訂閱拉取失敗'; LogFetchCancelled = '拉取已取消。'
+    StatusFetchCancelled = '拉取已取消'; LogFetchFailed = '訂閱拉取失敗：{0}'; StatusFetchFailedHint = '訂閱拉取失敗，請檢查訂閱連結或網路'
+    LogParsed = '解析完成：{0} 個節點  {1}'; LogParseSkipped = '解析跳過：資訊節點 {0} 個，格式錯誤 {1} 個'; LogTraffic = '訂閱流量：{0}'
+    StatusFetched = '共 {0} 個節點，已全部勾選。設定參數後點擊「開始測速」。'; LogMeasureThreadErr = '測速執行緒異常：{0}'; LogMeasureStoppedSummary = '測速已停止：已測 {0} 個，延遲可用 {1}，完成測速 {2}'
+    LogMeasureDoneSummary = '測速結束：共 {0} 個，延遲可用 {1}，完成測速 {2}'; LogResultSaved = '結果已儲存：{0}'; LogTempCleaned = '暫存目錄已清理（含節點憑據的設定已刪除）。'
+    LogDiagDir = '診斷目錄（已刪除含憑據的設定）：{0}'; StatusMeasureDone = '測速完成，可按速度/延遲點擊表頭排序，或點擊「匯出結果」。'; StatusMeasureEnded = '測速結束'
+    MsgFillUrl = '請先填寫訂閱連結。'; MsgCoreNotFound = '找不到內核：{0}'; LogFetchStart = '開始拉取訂閱：{0}'
+    StatusFetching = '正在拉取訂閱並解析節點...'; MsgSelectNodes = '請先勾選要測速的節點。'; MsgHistoryOnly = '目前列表是上次測速的歷史結果，沒有節點設定。請先點擊「拉取節點」再測速。'
+    LogMeasureStart = '開始測速：{0} 個節點，每個 {1} MB，延遲逾時 {2}s{3}'; LogMeasureStartLatencyOnly = '，僅測延遲'; LogMeasureStartTop = '，測速前 {0} 名'
+    StatusCoreStarting = '正在啟動 mihomo 內核...'; LogStopFetch = '已請求停止拉取...'; LogStopMeasure = '已請求停止，正在等待目前階段收尾...'
+    StatusStopping = '正在停止...'; MsgNoResults = '還沒有測速結果。'; DlgExportTitle = '匯出測速結果'
+    DlgFilter = 'CSV 檔案 (*.csv)|*.csv|Markdown 檔案 (*.md)|*.md'; LogExported = '已匯出結果：{0}'; LogCopyKindLink = '原始連結'
+    LogCopyKindYaml = 'YAML 設定區塊'; LogCopyNone = '該節點沒有可複製的連結或設定（歷史結果需先拉取訂閱）。'; LogCopied = '已複製節點「{0}」的{1}到剪貼簿。'
+    LogCopyFail = '複製失敗：{0}'; LogStarted = '節點自動測速工具 V2.2 已啟動（mihomo 內核）'; LogCoreVersion = '內核版本：{0}'
+    LogWorkDir = '工作目錄：{0}'; StatusFillUrl = '請填寫訂閱連結後點擊「拉取節點」。'; LogNoAutoFetch = '未自動拉取訂閱：請填寫訂閱連結後點擊「拉取節點」。'
+    MsgMissingCoreLib = '缺少核心庫：{0}'; MsgAlreadyRunning = '節點自動測速工具已經在運行。'
+}
+$script:LangTable['en'] += @{
+    StPending = 'Pending'; StLastResult = 'Last result'; StTimeout = 'Timeout'
+    StDelayTimeout = 'Latency timeout'; StDelayOk = 'Latency OK'; StLatencyOnly = 'Latency only'
+    StConfigRemoved = 'Removed (bad config)'; StNotTested = 'Not speed-tested (higher latency)'; StStopped = 'Stopped'
+    StFailed = 'Failed'; StSpeedFailed = 'Speed test failed'; StPartialTimeout = 'Timeout (partial)'
+    StDone = 'Done'; StTesting = 'Testing...'; StSlowPartial = 'Slow/timeout (partial)'
+    StSlow = 'Slow (<{0})'; StPartialSuffix = ' (partial)'; StSkipped = 'Skipped'
+    LogListSep = ', '; LogCounts = 'Nodes {0} · Selected {1} · Latency OK {2} · Speed-tested {3}'; LogSubSaved = 'Subscription URL saved to nodeConfig.json (original backed up as nodeConfig.json.bak)'
+    LogSubSaveFail = 'Failed to save subscription URL: {0}'; LogLoadedLast = 'Loaded last result ({0}, {1} nodes); fetching the subscription will replace them with the latest nodes.'; LogCompare = 'Compared with last result ({0} comparable nodes): faster {1}, slower {2}, about the same {3}, average change {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = 'Config preflight failed; locating and removing bad nodes... ({0})'; LogPreflightAnomaly = 'Preflight result looks abnormal (most nodes flagged bad); skipping removal and continuing with all nodes.'; LogRemovedBad = 'Removed {0} node(s) with bad config: {1}'
+    LogMeasureStoppedThrow = 'Speed test stopped'; LogCoreStartFail = 'Core failed to start: {0}'; LogPhase1 = 'Phase 1: concurrent latency test'
+    LogPhase1Log = 'Phase 1: latency test for {0} nodes (8 concurrent; low-latency nodes measured 3 times, median taken)'; LogPhase2Log = 'Phase 2: download speed test for top {0} by latency ({1} MB per node, slow nodes stop early; time to first byte excluded)'; MdTitle = 'Subscription speed test results {0}'
+    MdSummary = 'Total nodes: {0}   Latency OK: {1}   Speed-tested: {2}'; LogCoreReady = 'mihomo core ready (mixed port {0}, control port {1}, random authentication enabled)'; LogDelayFail = '[Latency {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Latency {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Phase 2 speed test [{0}/{1}]: {2}'; LogSpeedLine = '[Speed] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Speed] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = 'Speed test failed: {0}'; LogFetchThreadErr = 'Fetch thread error: {0}'
+    LogFetchNoResult = 'Subscription fetch failed: no result returned.'; StatusFetchFailed = 'Subscription fetch failed'; LogFetchCancelled = 'Fetch cancelled.'
+    StatusFetchCancelled = 'Fetch cancelled'; LogFetchFailed = 'Subscription fetch failed: {0}'; StatusFetchFailedHint = 'Subscription fetch failed; check the subscription URL or your network'
+    LogParsed = 'Parsed: {0} nodes  {1}'; LogParseSkipped = 'Skipped while parsing: {0} info node(s), {1} malformed'; LogTraffic = 'Subscription traffic: {0}'
+    StatusFetched = '{0} nodes, all selected. Set parameters, then click "Start Test".'; LogMeasureThreadErr = 'Speed test thread error: {0}'; LogMeasureStoppedSummary = 'Speed test stopped: {0} tested, {1} with OK latency, {2} speed-tested'
+    LogMeasureDoneSummary = 'Speed test finished: {0} total, {1} with OK latency, {2} speed-tested'; LogResultSaved = 'Result saved: {0}'; LogTempCleaned = 'Temp directory cleaned (config containing node credentials deleted).'
+    LogDiagDir = 'Diagnostics directory (credential config deleted): {0}'; StatusMeasureDone = 'Speed test done. Click a column header to sort by speed/latency, or click "Export Results".'; StatusMeasureEnded = 'Speed test ended'
+    MsgFillUrl = 'Please enter the subscription URL first.'; MsgCoreNotFound = 'Core not found: {0}'; LogFetchStart = 'Fetching subscription: {0}'
+    StatusFetching = 'Fetching subscription and parsing nodes...'; MsgSelectNodes = 'Please select nodes to test first.'; MsgHistoryOnly = 'The current list is historical results from the last test, without node configs. Click "Fetch Nodes" first, then test.'
+    LogMeasureStart = 'Starting speed test: {0} nodes, {1} MB each, latency timeout {2}s{3}'; LogMeasureStartLatencyOnly = ', latency only'; LogMeasureStartTop = ', speed-testing top {0}'
+    StatusCoreStarting = 'Starting mihomo core...'; LogStopFetch = 'Stop requested for fetch...'; LogStopMeasure = 'Stop requested; waiting for the current phase to finish...'
+    StatusStopping = 'Stopping...'; MsgNoResults = 'No speed test results yet.'; DlgExportTitle = 'Export speed test results'
+    DlgFilter = 'CSV files (*.csv)|*.csv|Markdown files (*.md)|*.md'; LogExported = 'Results exported: {0}'; LogCopyKindLink = 'original link'
+    LogCopyKindYaml = 'YAML config block'; LogCopyNone = 'This node has no link or config to copy (for historical results, fetch the subscription first).'; LogCopied = 'Copied the {1} of node "{0}" to the clipboard.'
+    LogCopyFail = 'Copy failed: {0}'; LogStarted = 'Node Speed Test V2.2 started (mihomo core)'; LogCoreVersion = 'Core version: {0}'
+    LogWorkDir = 'Working directory: {0}'; StatusFillUrl = 'Enter the subscription URL, then click "Fetch Nodes".'; LogNoAutoFetch = 'Subscription not fetched automatically: enter the URL, then click "Fetch Nodes".'
+    MsgMissingCoreLib = 'Missing core library: {0}'; MsgAlreadyRunning = 'Node Speed Test is already running.'
+}
+$script:LangTable['ja'] += @{
+    StPending = '未測定'; StLastResult = '前回の結果'; StTimeout = 'タイムアウト'
+    StDelayTimeout = '遅延タイムアウト'; StDelayOk = '遅延OK'; StLatencyOnly = '遅延のみ'
+    StConfigRemoved = '設定エラーのため除外'; StNotTested = '未測定（遅延が大きい）'; StStopped = '停止済み'
+    StFailed = '失敗'; StSpeedFailed = '速度テスト失敗'; StPartialTimeout = 'タイムアウト（部分）'
+    StDone = '完了'; StTesting = '測定中...'; StSlowPartial = '低速/タイムアウト（部分）'
+    StSlow = '低速 (<{0})'; StPartialSuffix = '（部分）'; StSkipped = 'スキップ'
+    LogListSep = '、'; LogCounts = 'ノード {0} · 選択 {1} · 遅延OK {2} · 速度測定済み {3}'; LogSubSaved = 'サブスクリプションURLを nodeConfig.json に保存しました（元ファイルは nodeConfig.json.bak にバックアップ）'
+    LogSubSaveFail = 'サブスクリプションURLの保存に失敗：{0}'; LogLoadedLast = '前回の結果を読み込みました（{0}、{1} ノード）。サブスクリプション取得後に最新ノードへ置き換わります。'; LogCompare = '前回結果との比較（比較可能 {0} ノード）：速度上昇 {1}、低下 {2}、ほぼ同じ {3}、平均変化 {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = '設定の事前チェックに失敗。問題のあるノードを特定して除外しています...（{0}）'; LogPreflightAnomaly = '事前チェック結果が異常です（大半のノードが不良判定）。除外をスキップし、全ノードで続行します。'; LogRemovedBad = '設定異常ノードを {0} 件除外しました：{1}'
+    LogMeasureStoppedThrow = '速度テストを停止しました'; LogCoreStartFail = 'コアの起動に失敗：{0}'; LogPhase1 = 'フェーズ1：遅延の並行測定'
+    LogPhase1Log = 'フェーズ1：{0} ノードの遅延を並行測定（8並行、低遅延ノードは3回測定して中央値）'; LogPhase2Log = 'フェーズ2：遅延上位 {0} 件のダウンロード速度を測定（各 {1} MB、低速は早期終了；初回バイト待ち時間は除外）'; MdTitle = 'サブスクリプション速度テスト結果 {0}'
+    MdSummary = 'ノード総数: {0}   遅延OK: {1}   速度測定完了: {2}'; LogCoreReady = 'mihomo コア準備完了（混合ポート {0}、制御ポート {1}、ランダム認証有効）'; LogDelayFail = '[遅延 {0}/{1}] {2}  {3}'
+    LogDelayOk = '[遅延 {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'フェーズ2速度測定 [{0}/{1}]：{2}'; LogSpeedLine = '[速度] {0}  {1}ms  {2}'
+    LogSpeedOk = '[速度] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = '速度テスト失敗：{0}'; LogFetchThreadErr = '取得スレッドエラー：{0}'
+    LogFetchNoResult = 'サブスクリプション取得失敗：結果が返りませんでした。'; StatusFetchFailed = 'サブスクリプション取得失敗'; LogFetchCancelled = '取得をキャンセルしました。'
+    StatusFetchCancelled = '取得キャンセル'; LogFetchFailed = 'サブスクリプション取得失敗：{0}'; StatusFetchFailedHint = 'サブスクリプション取得失敗。URLまたはネットワークを確認してください'
+    LogParsed = '解析完了：{0} ノード  {1}'; LogParseSkipped = '解析でスキップ：情報ノード {0} 件、形式エラー {1} 件'; LogTraffic = 'サブスクリプション通信量：{0}'
+    StatusFetched = '全 {0} ノード、すべて選択済み。パラメータを設定して「テスト開始」をクリックしてください。'; LogMeasureThreadErr = '速度テストスレッドエラー：{0}'; LogMeasureStoppedSummary = '速度テスト停止：測定 {0} 件、遅延OK {1} 件、速度測定完了 {2} 件'
+    LogMeasureDoneSummary = '速度テスト終了：全 {0} 件、遅延OK {1} 件、速度測定完了 {2} 件'; LogResultSaved = '結果を保存しました：{0}'; LogTempCleaned = '一時ディレクトリを削除しました（ノード認証情報を含む設定は削除済み）。'
+    LogDiagDir = '診断ディレクトリ（認証情報を含む設定は削除済み）：{0}'; StatusMeasureDone = '速度テスト完了。列ヘッダーをクリックして速度/遅延で並べ替えるか、「結果をエクスポート」をクリックしてください。'; StatusMeasureEnded = '速度テスト終了'
+    MsgFillUrl = 'まずサブスクリプションURLを入力してください。'; MsgCoreNotFound = 'コアが見つかりません：{0}'; LogFetchStart = 'サブスクリプション取得開始：{0}'
+    StatusFetching = 'サブスクリプションを取得してノードを解析中...'; MsgSelectNodes = 'まずテストするノードを選択してください。'; MsgHistoryOnly = '現在のリストは前回の履歴結果で、ノード設定がありません。先に「ノード取得」をクリックしてからテストしてください。'
+    LogMeasureStart = '速度テスト開始：{0} ノード、各 {1} MB、遅延タイムアウト {2}秒{3}'; LogMeasureStartLatencyOnly = '、遅延のみ'; LogMeasureStartTop = '、速度測定上位 {0} 件'
+    StatusCoreStarting = 'mihomo コアを起動中...'; LogStopFetch = '取得の停止を要求しました...'; LogStopMeasure = '停止を要求しました。現在のフェーズの終了を待っています...'
+    StatusStopping = '停止中...'; MsgNoResults = 'まだ速度テスト結果がありません。'; DlgExportTitle = '速度テスト結果をエクスポート'
+    DlgFilter = 'CSV ファイル (*.csv)|*.csv|Markdown ファイル (*.md)|*.md'; LogExported = '結果をエクスポートしました：{0}'; LogCopyKindLink = '元のリンク'
+    LogCopyKindYaml = 'YAML設定ブロック'; LogCopyNone = 'このノードにはコピーできるリンクや設定がありません（履歴結果の場合は先にサブスクリプションを取得してください）。'; LogCopied = 'ノード「{0}」の{1}をクリップボードにコピーしました。'
+    LogCopyFail = 'コピー失敗：{0}'; LogStarted = 'ノード自動速度テスト V2.2 起動（mihomo コア）'; LogCoreVersion = 'コアバージョン：{0}'
+    LogWorkDir = '作業ディレクトリ：{0}'; StatusFillUrl = 'サブスクリプションURLを入力して「ノード取得」をクリックしてください。'; LogNoAutoFetch = 'サブスクリプションは自動取得していません。URLを入力して「ノード取得」をクリックしてください。'
+    MsgMissingCoreLib = 'コアライブラリがありません：{0}'; MsgAlreadyRunning = 'ノード自動速度テストはすでに実行中です。'
+}
+$script:LangTable['ko'] += @{
+    StPending = '대기 중'; StLastResult = '지난 결과'; StTimeout = '시간 초과'
+    StDelayTimeout = '지연 시간 초과'; StDelayOk = '지연 사용 가능'; StLatencyOnly = '지연만'
+    StConfigRemoved = '설정 오류로 제외됨'; StNotTested = '미측정 (지연 높음)'; StStopped = '중지됨'
+    StFailed = '실패'; StSpeedFailed = '속도 테스트 실패'; StPartialTimeout = '시간 초과 (부분)'
+    StDone = '완료'; StTesting = '측정 중...'; StSlowPartial = '저속/시간 초과 (부분)'
+    StSlow = '저속 (<{0})'; StPartialSuffix = ' (부분)'; StSkipped = '건너뜀'
+    LogListSep = ', '; LogCounts = '노드 {0} · 선택 {1} · 지연 사용 가능 {2} · 속도 측정 {3}'; LogSubSaved = '구독 링크를 nodeConfig.json에 저장했습니다 (원본은 nodeConfig.json.bak으로 백업)'
+    LogSubSaveFail = '구독 링크 저장 실패: {0}'; LogLoadedLast = '지난 결과를 불러왔습니다 ({0}, 노드 {1}개). 구독을 가져오면 최신 노드로 교체됩니다.'; LogCompare = '지난 결과와 비교 (비교 가능 노드 {0}개): 속도 상승 {1}, 하락 {2}, 거의 동일 {3}, 평균 변화 {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = '설정 사전 검사 실패. 문제가 있는 노드를 찾아 제외 중... ({0})'; LogPreflightAnomaly = '사전 검사 결과가 비정상입니다 (대부분의 노드가 불량 판정). 제외를 건너뛰고 모든 노드로 계속합니다.'; LogRemovedBad = '설정 이상 노드 {0}개를 제외했습니다: {1}'
+    LogMeasureStoppedThrow = '속도 테스트가 중지되었습니다'; LogCoreStartFail = '코어 시작 실패: {0}'; LogPhase1 = '1단계: 지연 동시 측정'
+    LogPhase1Log = '1단계: 노드 {0}개 지연 동시 측정 (8개 동시, 저지연 노드는 3회 측정 후 중앙값)'; LogPhase2Log = '2단계: 지연 상위 {0}개 다운로드 속도 측정 (노드당 {1} MB, 저속 시 조기 종료; 첫 바이트 대기 시간 제외)'; MdTitle = '구독 속도 테스트 결과 {0}'
+    MdSummary = '전체 노드: {0}   지연 사용 가능: {1}   속도 측정 완료: {2}'; LogCoreReady = 'mihomo 코어 준비 완료 (혼합 포트 {0}, 제어 포트 {1}, 무작위 인증 활성화)'; LogDelayFail = '[지연 {0}/{1}] {2}  {3}'
+    LogDelayOk = '[지연 {0}/{1}] {2}  {3}ms'; StatusPhase2 = '2단계 속도 측정 [{0}/{1}]: {2}'; LogSpeedLine = '[속도] {0}  {1}ms  {2}'
+    LogSpeedOk = '[속도] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = '속도 테스트 실패: {0}'; LogFetchThreadErr = '가져오기 스레드 오류: {0}'
+    LogFetchNoResult = '구독 가져오기 실패: 결과가 반환되지 않았습니다.'; StatusFetchFailed = '구독 가져오기 실패'; LogFetchCancelled = '가져오기가 취소되었습니다.'
+    StatusFetchCancelled = '가져오기 취소됨'; LogFetchFailed = '구독 가져오기 실패: {0}'; StatusFetchFailedHint = '구독 가져오기 실패. 구독 링크나 네트워크를 확인하세요'
+    LogParsed = '파싱 완료: 노드 {0}개  {1}'; LogParseSkipped = '파싱 중 건너뜀: 정보 노드 {0}개, 형식 오류 {1}개'; LogTraffic = '구독 트래픽: {0}'
+    StatusFetched = '노드 {0}개, 모두 선택됨. 매개변수를 설정한 후 "테스트 시작"을 클릭하세요.'; LogMeasureThreadErr = '속도 테스트 스레드 오류: {0}'; LogMeasureStoppedSummary = '속도 테스트 중지: 측정 {0}개, 지연 사용 가능 {1}개, 속도 측정 완료 {2}개'
+    LogMeasureDoneSummary = '속도 테스트 종료: 전체 {0}개, 지연 사용 가능 {1}개, 속도 측정 완료 {2}개'; LogResultSaved = '결과 저장됨: {0}'; LogTempCleaned = '임시 디렉터리를 정리했습니다 (노드 자격 증명이 포함된 설정 삭제됨).'
+    LogDiagDir = '진단 디렉터리 (자격 증명 설정 삭제됨): {0}'; StatusMeasureDone = '속도 테스트 완료. 열 머리글을 클릭해 속도/지연순 정렬하거나 "결과 내보내기"를 클릭하세요.'; StatusMeasureEnded = '속도 테스트 종료'
+    MsgFillUrl = '먼저 구독 링크를 입력하세요.'; MsgCoreNotFound = '코어를 찾을 수 없습니다: {0}'; LogFetchStart = '구독 가져오기 시작: {0}'
+    StatusFetching = '구독을 가져와 노드를 파싱 중...'; MsgSelectNodes = '먼저 테스트할 노드를 선택하세요.'; MsgHistoryOnly = '현재 목록은 지난 테스트의 기록 결과로 노드 설정이 없습니다. 먼저 "노드 가져오기"를 클릭한 후 테스트하세요.'
+    LogMeasureStart = '속도 테스트 시작: 노드 {0}개, 각 {1} MB, 지연 제한 {2}초{3}'; LogMeasureStartLatencyOnly = ', 지연만'; LogMeasureStartTop = ', 속도 측정 상위 {0}개'
+    StatusCoreStarting = 'mihomo 코어 시작 중...'; LogStopFetch = '가져오기 중지를 요청했습니다...'; LogStopMeasure = '중지를 요청했습니다. 현재 단계가 끝나기를 기다리는 중...'
+    StatusStopping = '중지 중...'; MsgNoResults = '아직 속도 테스트 결과가 없습니다.'; DlgExportTitle = '속도 테스트 결과 내보내기'
+    DlgFilter = 'CSV 파일 (*.csv)|*.csv|Markdown 파일 (*.md)|*.md'; LogExported = '결과 내보냄: {0}'; LogCopyKindLink = '원본 링크'
+    LogCopyKindYaml = 'YAML 설정 블록'; LogCopyNone = '이 노드에는 복사할 링크나 설정이 없습니다 (기록 결과는 먼저 구독을 가져오세요).'; LogCopied = '노드 "{0}"의 {1}을(를) 클립보드에 복사했습니다.'
+    LogCopyFail = '복사 실패: {0}'; LogStarted = '노드 자동 속도 테스트 V2.2 시작됨 (mihomo 코어)'; LogCoreVersion = '코어 버전: {0}'
+    LogWorkDir = '작업 디렉터리: {0}'; StatusFillUrl = '구독 링크를 입력한 후 "노드 가져오기"를 클릭하세요.'; LogNoAutoFetch = '구독을 자동으로 가져오지 않았습니다. 링크를 입력한 후 "노드 가져오기"를 클릭하세요.'
+    MsgMissingCoreLib = '코어 라이브러리가 없습니다: {0}'; MsgAlreadyRunning = '노드 자동 속도 테스트가 이미 실행 중입니다.'
+}
+$script:LangTable['de'] += @{
+    StPending = 'Ausstehend'; StLastResult = 'Letztes Ergebnis'; StTimeout = 'Timeout'
+    StDelayTimeout = 'Latenz-Timeout'; StDelayOk = 'Latenz OK'; StLatencyOnly = 'Nur Latenz'
+    StConfigRemoved = 'Entfernt (fehlerhafte Konfiguration)'; StNotTested = 'Nicht getestet (höhere Latenz)'; StStopped = 'Gestoppt'
+    StFailed = 'Fehlgeschlagen'; StSpeedFailed = 'Speedtest fehlgeschlagen'; StPartialTimeout = 'Timeout (teilweise)'
+    StDone = 'Fertig'; StTesting = 'Teste läuft...'; StSlowPartial = 'Langsam/Timeout (teilweise)'
+    StSlow = 'Langsam (<{0})'; StPartialSuffix = ' (teilweise)'; StSkipped = 'Übersprungen'
+    LogListSep = ', '; LogCounts = 'Knoten {0} · Ausgewählt {1} · Latenz OK {2} · Speedtest {3}'; LogSubSaved = 'Abo-Link in nodeConfig.json gespeichert (Original als nodeConfig.json.bak gesichert)'
+    LogSubSaveFail = 'Abo-Link konnte nicht gespeichert werden: {0}'; LogLoadedLast = 'Letztes Ergebnis geladen ({0}, {1} Knoten); nach dem Laden des Abos werden sie durch die neuesten Knoten ersetzt.'; LogCompare = 'Vergleich mit letztem Ergebnis ({0} vergleichbare Knoten): schneller {1}, langsamer {2}, etwa gleich {3}, durchschnittliche Änderung {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = 'Konfigurationsprüfung fehlgeschlagen; fehlerhafte Knoten werden gesucht und entfernt... ({0})'; LogPreflightAnomaly = 'Prüfergebnis auffällig (die meisten Knoten als fehlerhaft markiert); Entfernung übersprungen, weiter mit allen Knoten.'; LogRemovedBad = '{0} Knoten mit fehlerhafter Konfiguration entfernt: {1}'
+    LogMeasureStoppedThrow = 'Speedtest gestoppt'; LogCoreStartFail = 'Kern konnte nicht gestartet werden: {0}'; LogPhase1 = 'Phase 1: gleichzeitige Latenzmessung'
+    LogPhase1Log = 'Phase 1: Latenzmessung für {0} Knoten (8 gleichzeitig; Knoten mit niedriger Latenz 3× gemessen, Median)'; LogPhase2Log = 'Phase 2: Download-Speedtest für die {0} Knoten mit niedrigster Latenz ({1} MB pro Knoten, langsame stoppen früh; Zeit bis zum ersten Byte ausgeschlossen)'; MdTitle = 'Ergebnisse des Abo-Speedtests {0}'
+    MdSummary = 'Knoten gesamt: {0}   Latenz OK: {1}   Speedtest fertig: {2}'; LogCoreReady = 'mihomo-Kern bereit (Mixed-Port {0}, Steuerport {1}, zufällige Authentifizierung aktiv)'; LogDelayFail = '[Latenz {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Latenz {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Phase 2 Speedtest [{0}/{1}]: {2}'; LogSpeedLine = '[Speedtest] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Speedtest] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = 'Speedtest fehlgeschlagen: {0}'; LogFetchThreadErr = 'Fehler im Lade-Thread: {0}'
+    LogFetchNoResult = 'Abo-Laden fehlgeschlagen: kein Ergebnis zurückgegeben.'; StatusFetchFailed = 'Abo-Laden fehlgeschlagen'; LogFetchCancelled = 'Laden abgebrochen.'
+    StatusFetchCancelled = 'Laden abgebrochen'; LogFetchFailed = 'Abo-Laden fehlgeschlagen: {0}'; StatusFetchFailedHint = 'Abo-Laden fehlgeschlagen; Abo-Link oder Netzwerk prüfen'
+    LogParsed = 'Geparst: {0} Knoten  {1}'; LogParseSkipped = 'Beim Parsen übersprungen: {0} Info-Knoten, {1} fehlerhaft'; LogTraffic = 'Abo-Traffic: {0}'
+    StatusFetched = '{0} Knoten, alle ausgewählt. Parameter einstellen und auf „Test starten“ klicken.'; LogMeasureThreadErr = 'Fehler im Speedtest-Thread: {0}'; LogMeasureStoppedSummary = 'Speedtest gestoppt: {0} getestet, {1} mit OK-Latenz, {2} mit Speedtest'
+    LogMeasureDoneSummary = 'Speedtest beendet: {0} gesamt, {1} mit OK-Latenz, {2} mit Speedtest'; LogResultSaved = 'Ergebnis gespeichert: {0}'; LogTempCleaned = 'Temp-Verzeichnis bereinigt (Konfiguration mit Knoten-Zugangsdaten gelöscht).'
+    LogDiagDir = 'Diagnoseverzeichnis (Konfiguration mit Zugangsdaten gelöscht): {0}'; StatusMeasureDone = 'Speedtest fertig. Zum Sortieren nach Geschwindigkeit/Latenz auf eine Spaltenüberschrift klicken oder „Ergebnisse exportieren“ wählen.'; StatusMeasureEnded = 'Speedtest beendet'
+    MsgFillUrl = 'Bitte zuerst den Abo-Link eingeben.'; MsgCoreNotFound = 'Kern nicht gefunden: {0}'; LogFetchStart = 'Abo wird geladen: {0}'
+    StatusFetching = 'Abo wird geladen und Knoten werden geparst...'; MsgSelectNodes = 'Bitte zuerst Knoten zum Testen auswählen.'; MsgHistoryOnly = 'Die aktuelle Liste enthält historische Ergebnisse ohne Knoten-Konfigurationen. Zuerst „Knoten laden“ klicken, dann testen.'
+    LogMeasureStart = 'Speedtest startet: {0} Knoten, je {1} MB, Latenz-Timeout {2}s{3}'; LogMeasureStartLatencyOnly = ', nur Latenz'; LogMeasureStartTop = ', Speedtest für Top {0}'
+    StatusCoreStarting = 'mihomo-Kern wird gestartet...'; LogStopFetch = 'Stopp des Ladens angefordert...'; LogStopMeasure = 'Stopp angefordert; warte auf Abschluss der aktuellen Phase...'
+    StatusStopping = 'Stoppe...'; MsgNoResults = 'Noch keine Speedtest-Ergebnisse.'; DlgExportTitle = 'Speedtest-Ergebnisse exportieren'
+    DlgFilter = 'CSV-Dateien (*.csv)|*.csv|Markdown-Dateien (*.md)|*.md'; LogExported = 'Ergebnisse exportiert: {0}'; LogCopyKindLink = 'Original-Link'
+    LogCopyKindYaml = 'YAML-Konfigurationsblock'; LogCopyNone = 'Dieser Knoten hat keinen Link und keine Konfiguration zum Kopieren (bei historischen Ergebnissen zuerst das Abo laden).'; LogCopied = '{1} des Knotens „{0}“ in die Zwischenablage kopiert.'
+    LogCopyFail = 'Kopieren fehlgeschlagen: {0}'; LogStarted = 'Knoten-Geschwindigkeitstest V2.2 gestartet (mihomo-Kern)'; LogCoreVersion = 'Kernversion: {0}'
+    LogWorkDir = 'Arbeitsverzeichnis: {0}'; StatusFillUrl = 'Abo-Link eingeben und auf „Knoten laden“ klicken.'; LogNoAutoFetch = 'Abo nicht automatisch geladen: Link eingeben und auf „Knoten laden“ klicken.'
+    MsgMissingCoreLib = 'Kernbibliothek fehlt: {0}'; MsgAlreadyRunning = 'Der Knoten-Geschwindigkeitstest läuft bereits.'
+}
+$script:LangTable['fr'] += @{
+    StPending = 'En attente'; StLastResult = 'Dernier résultat'; StTimeout = 'Délai dépassé'
+    StDelayTimeout = 'Délai de latence dépassé'; StDelayOk = 'Latence OK'; StLatencyOnly = 'Latence uniquement'
+    StConfigRemoved = 'Retiré (configuration invalide)'; StNotTested = 'Non testé (latence plus élevée)'; StStopped = 'Arrêté'
+    StFailed = 'Échec'; StSpeedFailed = 'Échec du test de vitesse'; StPartialTimeout = 'Délai dépassé (partiel)'
+    StDone = 'Terminé'; StTesting = 'Test en cours...'; StSlowPartial = 'Lent/délai dépassé (partiel)'
+    StSlow = 'Lent (<{0})'; StPartialSuffix = ' (partiel)'; StSkipped = 'Ignoré'
+    LogListSep = ', '; LogCounts = 'Nœuds {0} · Sélectionnés {1} · Latence OK {2} · Testés {3}'; LogSubSaved = 'Lien d''abonnement enregistré dans nodeConfig.json (original sauvegardé sous nodeConfig.json.bak)'
+    LogSubSaveFail = 'Échec de l''enregistrement du lien d''abonnement : {0}'; LogLoadedLast = 'Dernier résultat chargé ({0}, {1} nœuds) ; la récupération de l''abonnement les remplacera par les derniers nœuds.'; LogCompare = 'Comparaison avec le dernier résultat ({0} nœuds comparables) : plus rapides {1}, plus lents {2}, quasi identiques {3}, variation moyenne {4:+0.0;-0.0;0.0} %'
+    LogPreflightFail = 'Échec de la vérification de configuration ; recherche et retrait des nœuds défectueux... ({0})'; LogPreflightAnomaly = 'Résultat de vérification anormal (la plupart des nœuds jugés défectueux) ; retrait ignoré, poursuite avec tous les nœuds.'; LogRemovedBad = '{0} nœud(s) à configuration invalide retiré(s) : {1}'
+    LogMeasureStoppedThrow = 'Test de vitesse arrêté'; LogCoreStartFail = 'Échec du démarrage du noyau : {0}'; LogPhase1 = 'Phase 1 : test de latence en parallèle'
+    LogPhase1Log = 'Phase 1 : latence de {0} nœuds en parallèle (8 en simultané ; nœuds à faible latence mesurés 3 fois, médiane)'; LogPhase2Log = 'Phase 2 : vitesse de téléchargement des {0} meilleurs en latence ({1} Mo par nœud, arrêt anticipé si lent ; temps avant premier octet exclu)'; MdTitle = 'Résultats du test de vitesse de l''abonnement {0}'
+    MdSummary = 'Nœuds au total : {0}   Latence OK : {1}   Testés : {2}'; LogCoreReady = 'Noyau mihomo prêt (port mixte {0}, port de contrôle {1}, authentification aléatoire activée)'; LogDelayFail = '[Latence {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Latence {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Phase 2 test de vitesse [{0}/{1}] : {2}'; LogSpeedLine = '[Vitesse] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Vitesse] {0}  {1}ms  {2:0.00} Mo/s{3}'; LogMeasureFail = 'Échec du test de vitesse : {0}'; LogFetchThreadErr = 'Erreur du fil de récupération : {0}'
+    LogFetchNoResult = 'Échec de la récupération de l''abonnement : aucun résultat renvoyé.'; StatusFetchFailed = 'Échec de la récupération de l''abonnement'; LogFetchCancelled = 'Récupération annulée.'
+    StatusFetchCancelled = 'Récupération annulée'; LogFetchFailed = 'Échec de la récupération de l''abonnement : {0}'; StatusFetchFailedHint = 'Échec de la récupération de l''abonnement ; vérifiez le lien ou le réseau'
+    LogParsed = 'Analyse terminée : {0} nœuds  {1}'; LogParseSkipped = 'Ignorés à l''analyse : {0} nœud(s) d''info, {1} mal formé(s)'; LogTraffic = 'Trafic de l''abonnement : {0}'
+    StatusFetched = '{0} nœuds, tous sélectionnés. Réglez les paramètres puis cliquez sur « Démarrer le test ».'; LogMeasureThreadErr = 'Erreur du fil de test de vitesse : {0}'; LogMeasureStoppedSummary = 'Test de vitesse arrêté : {0} testés, {1} avec latence OK, {2} avec test de vitesse'
+    LogMeasureDoneSummary = 'Test de vitesse terminé : {0} au total, {1} avec latence OK, {2} avec test de vitesse'; LogResultSaved = 'Résultat enregistré : {0}'; LogTempCleaned = 'Répertoire temporaire nettoyé (configuration contenant les identifiants des nœuds supprimée).'
+    LogDiagDir = 'Répertoire de diagnostic (configuration avec identifiants supprimée) : {0}'; StatusMeasureDone = 'Test de vitesse terminé. Cliquez sur un en-tête de colonne pour trier par vitesse/latence, ou sur « Exporter les résultats ».'; StatusMeasureEnded = 'Test de vitesse terminé'
+    MsgFillUrl = 'Veuillez d''abord saisir le lien d''abonnement.'; MsgCoreNotFound = 'Noyau introuvable : {0}'; LogFetchStart = 'Récupération de l''abonnement : {0}'
+    StatusFetching = 'Récupération de l''abonnement et analyse des nœuds...'; MsgSelectNodes = 'Veuillez d''abord sélectionner les nœuds à tester.'; MsgHistoryOnly = 'La liste actuelle contient les résultats historiques, sans configurations de nœuds. Cliquez d''abord sur « Récupérer les nœuds », puis testez.'
+    LogMeasureStart = 'Démarrage du test de vitesse : {0} nœuds, {1} Mo chacun, délai de latence {2}s{3}'; LogMeasureStartLatencyOnly = ', latence uniquement'; LogMeasureStartTop = ', test de vitesse des {0} meilleurs'
+    StatusCoreStarting = 'Démarrage du noyau mihomo...'; LogStopFetch = 'Arrêt de la récupération demandé...'; LogStopMeasure = 'Arrêt demandé ; attente de la fin de la phase en cours...'
+    StatusStopping = 'Arrêt en cours...'; MsgNoResults = 'Aucun résultat de test de vitesse pour le moment.'; DlgExportTitle = 'Exporter les résultats du test de vitesse'
+    DlgFilter = 'Fichiers CSV (*.csv)|*.csv|Fichiers Markdown (*.md)|*.md'; LogExported = 'Résultats exportés : {0}'; LogCopyKindLink = 'lien original'
+    LogCopyKindYaml = 'bloc de configuration YAML'; LogCopyNone = 'Ce nœud n''a ni lien ni configuration à copier (pour les résultats historiques, récupérez d''abord l''abonnement).'; LogCopied = '{1} du nœud « {0} » copié dans le presse-papiers.'
+    LogCopyFail = 'Échec de la copie : {0}'; LogStarted = 'Test de vitesse des nœuds V2.2 démarré (noyau mihomo)'; LogCoreVersion = 'Version du noyau : {0}'
+    LogWorkDir = 'Répertoire de travail : {0}'; StatusFillUrl = 'Saisissez le lien d''abonnement puis cliquez sur « Récupérer les nœuds ».'; LogNoAutoFetch = 'Abonnement non récupéré automatiquement : saisissez le lien puis cliquez sur « Récupérer les nœuds ».'
+    MsgMissingCoreLib = 'Bibliothèque du noyau manquante : {0}'; MsgAlreadyRunning = 'Le test de vitesse des nœuds est déjà en cours.'
+}
+$script:LangTable['es'] += @{
+    StPending = 'Pendiente'; StLastResult = 'Último resultado'; StTimeout = 'Tiempo agotado'
+    StDelayTimeout = 'Latencia agotada'; StDelayOk = 'Latencia OK'; StLatencyOnly = 'Solo latencia'
+    StConfigRemoved = 'Eliminado (configuración errónea)'; StNotTested = 'Sin prueba de velocidad (latencia alta)'; StStopped = 'Detenido'
+    StFailed = 'Falló'; StSpeedFailed = 'Prueba de velocidad fallida'; StPartialTimeout = 'Tiempo agotado (parcial)'
+    StDone = 'Completado'; StTesting = 'Probando...'; StSlowPartial = 'Lento/tiempo agotado (parcial)'
+    StSlow = 'Lento (<{0})'; StPartialSuffix = ' (parcial)'; StSkipped = 'Omitido'
+    LogListSep = ', '; LogCounts = 'Nodos {0} · Seleccionados {1} · Latencia OK {2} · Con prueba {3}'; LogSubSaved = 'Enlace de suscripción guardado en nodeConfig.json (original respaldado como nodeConfig.json.bak)'
+    LogSubSaveFail = 'Error al guardar el enlace de suscripción: {0}'; LogLoadedLast = 'Último resultado cargado ({0}, {1} nodos); al obtener la suscripción se reemplazarán por los nodos más recientes.'; LogCompare = 'Comparación con el último resultado ({0} nodos comparables): más rápidos {1}, más lentos {2}, casi iguales {3}, cambio medio {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = 'La comprobación de configuración falló; localizando y eliminando nodos defectuosos... ({0})'; LogPreflightAnomaly = 'Resultado de comprobación anormal (la mayoría de nodos marcados como defectuosos); se omite la eliminación y se continúa con todos los nodos.'; LogRemovedBad = 'Se eliminaron {0} nodo(s) con configuración errónea: {1}'
+    LogMeasureStoppedThrow = 'Prueba de velocidad detenida'; LogCoreStartFail = 'Error al iniciar el núcleo: {0}'; LogPhase1 = 'Fase 1: prueba de latencia concurrente'
+    LogPhase1Log = 'Fase 1: latencia de {0} nodos en paralelo (8 simultáneos; nodos de baja latencia medidos 3 veces, mediana)'; LogPhase2Log = 'Fase 2: velocidad de descarga de los {0} mejores en latencia ({1} MB por nodo, parada anticipada si es lento; tiempo al primer byte excluido)'; MdTitle = 'Resultados de la prueba de velocidad de la suscripción {0}'
+    MdSummary = 'Nodos totales: {0}   Latencia OK: {1}   Con prueba de velocidad: {2}'; LogCoreReady = 'Núcleo mihomo listo (puerto mixto {0}, puerto de control {1}, autenticación aleatoria activada)'; LogDelayFail = '[Latencia {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Latencia {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Fase 2 prueba de velocidad [{0}/{1}]: {2}'; LogSpeedLine = '[Velocidad] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Velocidad] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = 'Prueba de velocidad fallida: {0}'; LogFetchThreadErr = 'Error en el hilo de obtención: {0}'
+    LogFetchNoResult = 'Error al obtener la suscripción: no se devolvió ningún resultado.'; StatusFetchFailed = 'Error al obtener la suscripción'; LogFetchCancelled = 'Obtención cancelada.'
+    StatusFetchCancelled = 'Obtención cancelada'; LogFetchFailed = 'Error al obtener la suscripción: {0}'; StatusFetchFailedHint = 'Error al obtener la suscripción; compruebe el enlace o la red'
+    LogParsed = 'Análisis completado: {0} nodos  {1}'; LogParseSkipped = 'Omitidos al analizar: {0} nodo(s) de información, {1} con formato erróneo'; LogTraffic = 'Tráfico de la suscripción: {0}'
+    StatusFetched = '{0} nodos, todos seleccionados. Ajuste los parámetros y haga clic en «Iniciar prueba».'; LogMeasureThreadErr = 'Error en el hilo de la prueba de velocidad: {0}'; LogMeasureStoppedSummary = 'Prueba de velocidad detenida: {0} probados, {1} con latencia OK, {2} con prueba de velocidad'
+    LogMeasureDoneSummary = 'Prueba de velocidad finalizada: {0} en total, {1} con latencia OK, {2} con prueba de velocidad'; LogResultSaved = 'Resultado guardado: {0}'; LogTempCleaned = 'Directorio temporal limpio (configuración con credenciales de nodos eliminada).'
+    LogDiagDir = 'Directorio de diagnóstico (configuración con credenciales eliminada): {0}'; StatusMeasureDone = 'Prueba de velocidad completada. Haga clic en un encabezado para ordenar por velocidad/latencia o en «Exportar resultados».'; StatusMeasureEnded = 'Prueba de velocidad finalizada'
+    MsgFillUrl = 'Primero introduzca el enlace de suscripción.'; MsgCoreNotFound = 'Núcleo no encontrado: {0}'; LogFetchStart = 'Obteniendo la suscripción: {0}'
+    StatusFetching = 'Obteniendo la suscripción y analizando nodos...'; MsgSelectNodes = 'Primero seleccione los nodos a probar.'; MsgHistoryOnly = 'La lista actual es el historial de la última prueba, sin configuraciones de nodos. Haga clic primero en «Obtener nodos» y luego pruebe.'
+    LogMeasureStart = 'Iniciando prueba de velocidad: {0} nodos, {1} MB cada uno, límite de latencia {2}s{3}'; LogMeasureStartLatencyOnly = ', solo latencia'; LogMeasureStartTop = ', prueba de velocidad a los {0} mejores'
+    StatusCoreStarting = 'Iniciando el núcleo mihomo...'; LogStopFetch = 'Se solicitó detener la obtención...'; LogStopMeasure = 'Parada solicitada; esperando a que termine la fase actual...'
+    StatusStopping = 'Deteniendo...'; MsgNoResults = 'Aún no hay resultados de la prueba de velocidad.'; DlgExportTitle = 'Exportar resultados de la prueba de velocidad'
+    DlgFilter = 'Archivos CSV (*.csv)|*.csv|Archivos Markdown (*.md)|*.md'; LogExported = 'Resultados exportados: {0}'; LogCopyKindLink = 'enlace original'
+    LogCopyKindYaml = 'bloque de configuración YAML'; LogCopyNone = 'Este nodo no tiene enlace ni configuración para copiar (para resultados históricos, obtenga primero la suscripción).'; LogCopied = 'Se copió el {1} del nodo «{0}» al portapapeles.'
+    LogCopyFail = 'Error al copiar: {0}'; LogStarted = 'Prueba de velocidad de nodos V2.2 iniciada (núcleo mihomo)'; LogCoreVersion = 'Versión del núcleo: {0}'
+    LogWorkDir = 'Directorio de trabajo: {0}'; StatusFillUrl = 'Introduzca el enlace de suscripción y haga clic en «Obtener nodos».'; LogNoAutoFetch = 'Suscripción no obtenida automáticamente: introduzca el enlace y haga clic en «Obtener nodos».'
+    MsgMissingCoreLib = 'Falta la biblioteca del núcleo: {0}'; MsgAlreadyRunning = 'La prueba de velocidad de nodos ya está en ejecución.'
+}
+$script:LangTable['pt'] += @{
+    StPending = 'Pendente'; StLastResult = 'Último resultado'; StTimeout = 'Tempo esgotado'
+    StDelayTimeout = 'Latência esgotada'; StDelayOk = 'Latência OK'; StLatencyOnly = 'Somente latência'
+    StConfigRemoved = 'Removido (configuração inválida)'; StNotTested = 'Sem teste de velocidade (latência alta)'; StStopped = 'Parado'
+    StFailed = 'Falhou'; StSpeedFailed = 'Teste de velocidade falhou'; StPartialTimeout = 'Tempo esgotado (parcial)'
+    StDone = 'Concluído'; StTesting = 'Testando...'; StSlowPartial = 'Lento/tempo esgotado (parcial)'
+    StSlow = 'Lento (<{0})'; StPartialSuffix = ' (parcial)'; StSkipped = 'Ignorado'
+    LogListSep = ', '; LogCounts = 'Nós {0} · Selecionados {1} · Latência OK {2} · Testados {3}'; LogSubSaved = 'Link de assinatura salvo em nodeConfig.json (original com backup em nodeConfig.json.bak)'
+    LogSubSaveFail = 'Falha ao salvar o link de assinatura: {0}'; LogLoadedLast = 'Último resultado carregado ({0}, {1} nós); ao buscar a assinatura, serão substituídos pelos nós mais recentes.'; LogCompare = 'Comparação com o último resultado ({0} nós comparáveis): mais rápidos {1}, mais lentos {2}, quase iguais {3}, variação média {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = 'Falha na verificação de configuração; localizando e removendo nós defeituosos... ({0})'; LogPreflightAnomaly = 'Resultado de verificação anormal (maioria dos nós marcados como defeituosos); remoção ignorada, continuando com todos os nós.'; LogRemovedBad = 'Removidos {0} nó(s) com configuração inválida: {1}'
+    LogMeasureStoppedThrow = 'Teste de velocidade parado'; LogCoreStartFail = 'Falha ao iniciar o núcleo: {0}'; LogPhase1 = 'Fase 1: teste de latência simultâneo'
+    LogPhase1Log = 'Fase 1: latência de {0} nós em paralelo (8 simultâneos; nós de baixa latência medidos 3 vezes, mediana)'; LogPhase2Log = 'Fase 2: velocidade de download dos {0} melhores em latência ({1} MB por nó, parada antecipada se lento; tempo até o primeiro byte excluído)'; MdTitle = 'Resultados do teste de velocidade da assinatura {0}'
+    MdSummary = 'Total de nós: {0}   Latência OK: {1}   Com teste de velocidade: {2}'; LogCoreReady = 'Núcleo mihomo pronto (porta mista {0}, porta de controle {1}, autenticação aleatória ativada)'; LogDelayFail = '[Latência {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Latência {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Fase 2 teste de velocidade [{0}/{1}]: {2}'; LogSpeedLine = '[Velocidade] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Velocidade] {0}  {1}ms  {2:0.00} MB/s{3}'; LogMeasureFail = 'Teste de velocidade falhou: {0}'; LogFetchThreadErr = 'Erro na thread de busca: {0}'
+    LogFetchNoResult = 'Falha ao buscar a assinatura: nenhum resultado retornado.'; StatusFetchFailed = 'Falha ao buscar a assinatura'; LogFetchCancelled = 'Busca cancelada.'
+    StatusFetchCancelled = 'Busca cancelada'; LogFetchFailed = 'Falha ao buscar a assinatura: {0}'; StatusFetchFailedHint = 'Falha ao buscar a assinatura; verifique o link ou a rede'
+    LogParsed = 'Análise concluída: {0} nós  {1}'; LogParseSkipped = 'Ignorados na análise: {0} nó(s) de informação, {1} com formato inválido'; LogTraffic = 'Tráfego da assinatura: {0}'
+    StatusFetched = '{0} nós, todos selecionados. Defina os parâmetros e clique em "Iniciar teste".'; LogMeasureThreadErr = 'Erro na thread do teste de velocidade: {0}'; LogMeasureStoppedSummary = 'Teste de velocidade parado: {0} testados, {1} com latência OK, {2} com teste de velocidade'
+    LogMeasureDoneSummary = 'Teste de velocidade concluído: {0} no total, {1} com latência OK, {2} com teste de velocidade'; LogResultSaved = 'Resultado salvo: {0}'; LogTempCleaned = 'Diretório temporário limpo (configuração com credenciais dos nós excluída).'
+    LogDiagDir = 'Diretório de diagnóstico (configuração com credenciais excluída): {0}'; StatusMeasureDone = 'Teste de velocidade concluído. Clique em um cabeçalho para ordenar por velocidade/latência ou em "Exportar resultados".'; StatusMeasureEnded = 'Teste de velocidade concluído'
+    MsgFillUrl = 'Primeiro insira o link de assinatura.'; MsgCoreNotFound = 'Núcleo não encontrado: {0}'; LogFetchStart = 'Buscando a assinatura: {0}'
+    StatusFetching = 'Buscando a assinatura e analisando nós...'; MsgSelectNodes = 'Primeiro selecione os nós a testar.'; MsgHistoryOnly = 'A lista atual é o histórico do último teste, sem configurações de nós. Clique primeiro em "Buscar nós" e depois teste.'
+    LogMeasureStart = 'Iniciando teste de velocidade: {0} nós, {1} MB cada, limite de latência {2}s{3}'; LogMeasureStartLatencyOnly = ', somente latência'; LogMeasureStartTop = ', teste de velocidade dos {0} melhores'
+    StatusCoreStarting = 'Iniciando o núcleo mihomo...'; LogStopFetch = 'Parada da busca solicitada...'; LogStopMeasure = 'Parada solicitada; aguardando o fim da fase atual...'
+    StatusStopping = 'Parando...'; MsgNoResults = 'Ainda não há resultados do teste de velocidade.'; DlgExportTitle = 'Exportar resultados do teste de velocidade'
+    DlgFilter = 'Arquivos CSV (*.csv)|*.csv|Arquivos Markdown (*.md)|*.md'; LogExported = 'Resultados exportados: {0}'; LogCopyKindLink = 'link original'
+    LogCopyKindYaml = 'bloco de configuração YAML'; LogCopyNone = 'Este nó não tem link nem configuração para copiar (para resultados históricos, busque primeiro a assinatura).'; LogCopied = '{1} do nó "{0}" copiado para a área de transferência.'
+    LogCopyFail = 'Falha ao copiar: {0}'; LogStarted = 'Teste de velocidade de nós V2.2 iniciado (núcleo mihomo)'; LogCoreVersion = 'Versão do núcleo: {0}'
+    LogWorkDir = 'Diretório de trabalho: {0}'; StatusFillUrl = 'Insira o link de assinatura e clique em "Buscar nós".'; LogNoAutoFetch = 'Assinatura não buscada automaticamente: insira o link e clique em "Buscar nós".'
+    MsgMissingCoreLib = 'Biblioteca do núcleo ausente: {0}'; MsgAlreadyRunning = 'O teste de velocidade de nós já está em execução.'
+}
+$script:LangTable['ru'] += @{
+    StPending = 'Ожидание'; StLastResult = 'Прошлый результат'; StTimeout = 'Тайм-аут'
+    StDelayTimeout = 'Тайм-аут задержки'; StDelayOk = 'Задержка OK'; StLatencyOnly = 'Только задержка'
+    StConfigRemoved = 'Удалён (ошибка конфигурации)'; StNotTested = 'Без теста скорости (высокая задержка)'; StStopped = 'Остановлено'
+    StFailed = 'Ошибка'; StSpeedFailed = 'Тест скорости не удался'; StPartialTimeout = 'Тайм-аут (частично)'
+    StDone = 'Готово'; StTesting = 'Тестирование...'; StSlowPartial = 'Медленно/тайм-аут (частично)'
+    StSlow = 'Медленно (<{0})'; StPartialSuffix = ' (частично)'; StSkipped = 'Пропущено'
+    LogListSep = ', '; LogCounts = 'Узлов {0} · Выбрано {1} · Задержка OK {2} · Протестировано {3}'; LogSubSaved = 'Ссылка подписки сохранена в nodeConfig.json (оригинал сохранён как nodeConfig.json.bak)'
+    LogSubSaveFail = 'Не удалось сохранить ссылку подписки: {0}'; LogLoadedLast = 'Загружен прошлый результат ({0}, узлов: {1}); после загрузки подписки они заменятся актуальными узлами.'; LogCompare = 'Сравнение с прошлым результатом (сопоставимых узлов: {0}): быстрее {1}, медленнее {2}, почти без изменений {3}, среднее изменение {4:+0.0;-0.0;0.0}%'
+    LogPreflightFail = 'Предпроверка конфигурации не пройдена; поиск и удаление неисправных узлов... ({0})'; LogPreflightAnomaly = 'Аномальный результат предпроверки (большинство узлов признаны неисправными); удаление пропущено, продолжаем со всеми узлами.'; LogRemovedBad = 'Удалено узлов с ошибкой конфигурации: {0}: {1}'
+    LogMeasureStoppedThrow = 'Тест скорости остановлен'; LogCoreStartFail = 'Не удалось запустить ядро: {0}'; LogPhase1 = 'Этап 1: параллельный тест задержки'
+    LogPhase1Log = 'Этап 1: тест задержки для {0} узлов (8 параллельно; узлы с низкой задержкой измеряются 3 раза, берётся медиана)'; LogPhase2Log = 'Этап 2: тест скорости загрузки для {0} лучших по задержке ({1} МБ на узел, медленные останавливаются рано; время до первого байта исключено)'; MdTitle = 'Результаты теста скорости подписки {0}'
+    MdSummary = 'Всего узлов: {0}   Задержка OK: {1}   Протестировано: {2}'; LogCoreReady = 'Ядро mihomo готово (смешанный порт {0}, порт управления {1}, случайная аутентификация включена)'; LogDelayFail = '[Задержка {0}/{1}] {2}  {3}'
+    LogDelayOk = '[Задержка {0}/{1}] {2}  {3}ms'; StatusPhase2 = 'Этап 2, тест скорости [{0}/{1}]: {2}'; LogSpeedLine = '[Скорость] {0}  {1}ms  {2}'
+    LogSpeedOk = '[Скорость] {0}  {1}ms  {2:0.00} МБ/с{3}'; LogMeasureFail = 'Тест скорости не удался: {0}'; LogFetchThreadErr = 'Ошибка потока загрузки: {0}'
+    LogFetchNoResult = 'Не удалось загрузить подписку: результат не возвращён.'; StatusFetchFailed = 'Не удалось загрузить подписку'; LogFetchCancelled = 'Загрузка отменена.'
+    StatusFetchCancelled = 'Загрузка отменена'; LogFetchFailed = 'Не удалось загрузить подписку: {0}'; StatusFetchFailedHint = 'Не удалось загрузить подписку; проверьте ссылку или сеть'
+    LogParsed = 'Разбор завершён: узлов {0}  {1}'; LogParseSkipped = 'Пропущено при разборе: информационных узлов {0}, с ошибкой формата {1}'; LogTraffic = 'Трафик подписки: {0}'
+    StatusFetched = 'Узлов: {0}, все выбраны. Настройте параметры и нажмите «Начать тест».'; LogMeasureThreadErr = 'Ошибка потока теста скорости: {0}'; LogMeasureStoppedSummary = 'Тест скорости остановлен: протестировано {0}, с нормальной задержкой {1}, со скоростью {2}'
+    LogMeasureDoneSummary = 'Тест скорости завершён: всего {0}, с нормальной задержкой {1}, со скоростью {2}'; LogResultSaved = 'Результат сохранён: {0}'; LogTempCleaned = 'Временный каталог очищен (конфигурация с учётными данными узлов удалена).'
+    LogDiagDir = 'Каталог диагностики (конфигурация с учётными данными удалена): {0}'; StatusMeasureDone = 'Тест скорости завершён. Нажмите заголовок столбца для сортировки по скорости/задержке или «Экспорт результатов».'; StatusMeasureEnded = 'Тест скорости завершён'
+    MsgFillUrl = 'Сначала введите ссылку подписки.'; MsgCoreNotFound = 'Ядро не найдено: {0}'; LogFetchStart = 'Загрузка подписки: {0}'
+    StatusFetching = 'Загрузка подписки и разбор узлов...'; MsgSelectNodes = 'Сначала выберите узлы для теста.'; MsgHistoryOnly = 'Текущий список — исторические результаты без конфигураций узлов. Сначала нажмите «Получить узлы», затем тестируйте.'
+    LogMeasureStart = 'Запуск теста скорости: узлов {0}, по {1} МБ, тайм-аут задержки {2}с{3}'; LogMeasureStartLatencyOnly = ', только задержка'; LogMeasureStartTop = ', тест скорости для топ-{0}'
+    StatusCoreStarting = 'Запуск ядра mihomo...'; LogStopFetch = 'Запрошена остановка загрузки...'; LogStopMeasure = 'Запрошена остановка; ожидание завершения текущего этапа...'
+    StatusStopping = 'Остановка...'; MsgNoResults = 'Результатов теста скорости пока нет.'; DlgExportTitle = 'Экспорт результатов теста скорости'
+    DlgFilter = 'Файлы CSV (*.csv)|*.csv|Файлы Markdown (*.md)|*.md'; LogExported = 'Результаты экспортированы: {0}'; LogCopyKindLink = 'исходную ссылку'
+    LogCopyKindYaml = 'блок конфигурации YAML'; LogCopyNone = 'У этого узла нет ссылки или конфигурации для копирования (для исторических результатов сначала загрузите подписку).'; LogCopied = 'Скопировано в буфер обмена: {1} узла «{0}».'
+    LogCopyFail = 'Не удалось скопировать: {0}'; LogStarted = 'Тест скорости узлов V2.2 запущен (ядро mihomo)'; LogCoreVersion = 'Версия ядра: {0}'
+    LogWorkDir = 'Рабочий каталог: {0}'; StatusFillUrl = 'Введите ссылку подписки и нажмите «Получить узлы».'; LogNoAutoFetch = 'Подписка не загружена автоматически: введите ссылку и нажмите «Получить узлы».'
+    MsgMissingCoreLib = 'Отсутствует библиотека ядра: {0}'; MsgAlreadyRunning = 'Тест скорости узлов уже запущен.'
+}
+
+# 提前读一次保存的语言，供核心库缺失/单实例等早期弹窗使用
+try {
+    if (Test-Path -LiteralPath $ConfigPath) {
+        $earlyCfg = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($earlyCfg.uiSettings -and $earlyCfg.uiSettings.Language -and $script:LangTable.ContainsKey([string]$earlyCfg.uiSettings.Language)) {
+            $script:LangCode = [string]$earlyCfg.uiSettings.Language
+        }
+    }
+} catch { }
+
+
 if (-not (Test-Path -LiteralPath $CoreLib)) {
-    [System.Windows.Forms.MessageBox]::Show("缺少核心库：$CoreLib", 'nodesCatch', 'OK', 'Error') | Out-Null
+    [System.Windows.Forms.MessageBox]::Show(((T 'MsgMissingCoreLib') -f $CoreLib), 'nodesCatch', 'OK', 'Error') | Out-Null
     exit 1
 }
 . $CoreLib
@@ -28,7 +397,7 @@ if (-not (Test-Path -LiteralPath $CoreLib)) {
 $createdNew = $false
 $script:Mutex = New-Object System.Threading.Mutex($true, 'Local\NodesCatchGuiV21', [ref]$createdNew)
 if (-not $createdNew) {
-    [System.Windows.Forms.MessageBox]::Show('节点自动测速工具已经在运行。', 'nodesCatch', 'OK', 'Information') | Out-Null
+    [System.Windows.Forms.MessageBox]::Show((T 'MsgAlreadyRunning'), 'nodesCatch', 'OK', 'Information') | Out-Null
     exit 0
 }
 
@@ -50,27 +419,6 @@ $script:HeaderFont = New-Object Drawing.Font('Microsoft YaHei UI', 13, [Drawing.
 $script:ButtonFont = New-Object Drawing.Font('Microsoft YaHei UI', 9, [Drawing.FontStyle]::Bold)
 $script:LogFont = New-Object Drawing.Font('Consolas', 9)
 $script:MonoFont = New-Object Drawing.Font('Consolas', 9)
-
-# ---------- 界面多语言 ----------
-$script:LangCode = 'zh-CN'
-$script:LangTable = @{
-    'zh-CN' = @{ Title = '节点自动测速工具(nodesCatch) - V2.2'; AppTitle = '节点自动测速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '订阅链接'; Show = '显示'; Hide = '隐藏'; Fetch = '拉取节点'; Filter = '筛选'; SelectAll = '全选'; SkipSpeed = '仅测延迟'; Size = '测速大小'; Timeout = '延迟超时'; Sec = '秒'; TopN = '测速前'; TopUnit = '名'; Start = '开始测速'; Stop = '停止'; Export = '导出结果'; ColSel = '选'; ColName = '节点名称'; ColProto = '协议'; ColServer = '服务器'; ColPort = '端口'; ColDelay = '延迟(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状态'; CopyNode = '复制此节点'; Ready = '就绪' }
-    'zh-TW' = @{ Title = '節點自動測速工具(nodesCatch) - V2.2'; AppTitle = '節點自動測速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 內核  ·  支援 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '訂閱連結'; Show = '顯示'; Hide = '隱藏'; Fetch = '拉取節點'; Filter = '篩選'; SelectAll = '全選'; SkipSpeed = '僅測延遲'; Size = '測速大小'; Timeout = '延遲逾時'; Sec = '秒'; TopN = '測速前'; TopUnit = '名'; Start = '開始測速'; Stop = '停止'; Export = '匯出結果'; ColSel = '選'; ColName = '節點名稱'; ColProto = '協議'; ColServer = '伺服器'; ColPort = '連接埠'; ColDelay = '延遲(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '狀態'; CopyNode = '複製此節點'; Ready = '就緒' }
-    'en' = @{ Title = 'Node Speed Test (nodesCatch) - V2.2'; AppTitle = 'Node Speed Test'; SubTitle = 'nodesCatch V2.2  ·  mihomo core  ·  Supports VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Subscription URL'; Show = 'Show'; Hide = 'Hide'; Fetch = 'Fetch Nodes'; Filter = 'Filter'; SelectAll = 'Select All'; SkipSpeed = 'Latency Only'; Size = 'Test Size'; Timeout = 'Latency Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodes'; Start = 'Start Test'; Stop = 'Stop'; Export = 'Export Results'; ColSel = 'Sel'; ColName = 'Node Name'; ColProto = 'Protocol'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latency (ms)'; ColSpeed = 'Speed (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copy This Node'; Ready = 'Ready' }
-    'ja' = @{ Title = 'ノード自動速度テスト (nodesCatch) - V2.2'; AppTitle = 'ノード自動速度テスト'; SubTitle = 'nodesCatch V2.2  ·  mihomo コア  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 対応'; Url = 'サブスクリプションURL'; Show = '表示'; Hide = '非表示'; Fetch = 'ノード取得'; Filter = 'フィルター'; SelectAll = 'すべて選択'; SkipSpeed = '遅延のみ'; Size = 'テストサイズ'; Timeout = '遅延タイムアウト'; Sec = '秒'; TopN = '速度テスト上位'; TopUnit = '件'; Start = 'テスト開始'; Stop = '停止'; Export = '結果をエクスポート'; ColSel = '選択'; ColName = 'ノード名'; ColProto = 'プロトコル'; ColServer = 'サーバー'; ColPort = 'ポート'; ColDelay = '遅延(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状態'; CopyNode = 'このノードをコピー'; Ready = '準備完了' }
-    'ko' = @{ Title = '노드 자동 속도 테스트 (nodesCatch) - V2.2'; AppTitle = '노드 자동 속도 테스트'; SubTitle = 'nodesCatch V2.2  ·  mihomo 코어  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 지원'; Url = '구독 링크'; Show = '표시'; Hide = '숨기기'; Fetch = '노드 가져오기'; Filter = '필터'; SelectAll = '모두 선택'; SkipSpeed = '지연만 측정'; Size = '테스트 크기'; Timeout = '지연 제한 시간'; Sec = '초'; TopN = '속도 측정 상위'; TopUnit = '개'; Start = '테스트 시작'; Stop = '중지'; Export = '결과 내보내기'; ColSel = '선택'; ColName = '노드 이름'; ColProto = '프로토콜'; ColServer = '서버'; ColPort = '포트'; ColDelay = '지연(ms)'; ColSpeed = '속도(MB/s)'; ColStatus = '상태'; CopyNode = '이 노드 복사'; Ready = '준비 완료' }
-    'de' = @{ Title = 'Knoten-Geschwindigkeitstest (nodesCatch) - V2.2'; AppTitle = 'Knoten-Geschwindigkeitstest'; SubTitle = 'nodesCatch V2.2  ·  mihomo-Kern  ·  Unterstützt VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Abo-Link'; Show = 'Anzeigen'; Hide = 'Ausblenden'; Fetch = 'Knoten laden'; Filter = 'Filter'; SelectAll = 'Alle auswählen'; SkipSpeed = 'Nur Latenz'; Size = 'Testgröße'; Timeout = 'Latenz-Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'Knoten'; Start = 'Test starten'; Stop = 'Stopp'; Export = 'Ergebnisse exportieren'; ColSel = 'Ausw.'; ColName = 'Knotenname'; ColProto = 'Protokoll'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latenz (ms)'; ColSpeed = 'Geschwindigkeit (MB/s)'; ColStatus = 'Status'; CopyNode = 'Diesen Knoten kopieren'; Ready = 'Bereit' }
-    'fr' = @{ Title = 'Test de vitesse des nœuds (nodesCatch) - V2.2'; AppTitle = 'Test de vitesse des nœuds'; SubTitle = 'nodesCatch V2.2  ·  noyau mihomo  ·  Prend en charge VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Lien d''abonnement'; Show = 'Afficher'; Hide = 'Masquer'; Fetch = 'Récupérer les nœuds'; Filter = 'Filtre'; SelectAll = 'Tout sélectionner'; SkipSpeed = 'Latence uniquement'; Size = 'Taille du test'; Timeout = 'Délai de latence'; Sec = 's'; TopN = 'Top'; TopUnit = 'nœuds'; Start = 'Démarrer le test'; Stop = 'Arrêter'; Export = 'Exporter les résultats'; ColSel = 'Sél.'; ColName = 'Nom du nœud'; ColProto = 'Protocole'; ColServer = 'Serveur'; ColPort = 'Port'; ColDelay = 'Latence (ms)'; ColSpeed = 'Vitesse (Mo/s)'; ColStatus = 'État'; CopyNode = 'Copier ce nœud'; Ready = 'Prêt' }
-    'es' = @{ Title = 'Prueba de velocidad de nodos (nodesCatch) - V2.2'; AppTitle = 'Prueba de velocidad de nodos'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Compatible con VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Enlace de suscripción'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Obtener nodos'; Filter = 'Filtro'; SelectAll = 'Seleccionar todo'; SkipSpeed = 'Solo latencia'; Size = 'Tamaño'; Timeout = 'Límite latencia'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodos'; Start = 'Iniciar prueba'; Stop = 'Detener'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nombre del nodo'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Puerto'; ColDelay = 'Latencia (ms)'; ColSpeed = 'Velocidad (MB/s)'; ColStatus = 'Estado'; CopyNode = 'Copiar este nodo'; Ready = 'Listo' }
-    'pt' = @{ Title = 'Teste de velocidade de nós (nodesCatch) - V2.2'; AppTitle = 'Teste de velocidade de nós'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Suporta VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Link de assinatura'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Buscar nós'; Filter = 'Filtro'; SelectAll = 'Selecionar tudo'; SkipSpeed = 'Somente latência'; Size = 'Tamanho'; Timeout = 'Limite latência'; Sec = 's'; TopN = 'Top'; TopUnit = 'nós'; Start = 'Iniciar teste'; Stop = 'Parar'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nome do nó'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Porta'; ColDelay = 'Latência (ms)'; ColSpeed = 'Velocidade (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copiar este nó'; Ready = 'Pronto' }
-    'ru' = @{ Title = 'Тест скорости узлов (nodesCatch) - V2.2'; AppTitle = 'Тест скорости узлов'; SubTitle = 'nodesCatch V2.2  ·  ядро mihomo  ·  Поддерживает VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Ссылка подписки'; Show = 'Показать'; Hide = 'Скрыть'; Fetch = 'Получить узлы'; Filter = 'Фильтр'; SelectAll = 'Выбрать все'; SkipSpeed = 'Только задержка'; Size = 'Размер теста'; Timeout = 'Тайм-аут задержки'; Sec = 'с'; TopN = 'Топ'; TopUnit = 'узлов'; Start = 'Начать тест'; Stop = 'Стоп'; Export = 'Экспорт результатов'; ColSel = 'Выб.'; ColName = 'Имя узла'; ColProto = 'Протокол'; ColServer = 'Сервер'; ColPort = 'Порт'; ColDelay = 'Задержка (мс)'; ColSpeed = 'Скорость (МБ/с)'; ColStatus = 'Статус'; CopyNode = 'Копировать этот узел'; Ready = 'Готово' }
-}
-function T([string]$key) {
-    $tbl = $script:LangTable[$script:LangCode]
-    if ($tbl -and $tbl.ContainsKey($key)) { return [string]$tbl[$key] }
-    if ($script:LangTable['zh-CN'].ContainsKey($key)) { return [string]$script:LangTable['zh-CN'][$key] }
-    return $key
-}
 
 # ---------- 初始配置 ----------
 $script:InitUrl = ''
@@ -135,6 +483,7 @@ if (Test-Path -LiteralPath $ConfigPath) {
 }
 
 if ($script:LangTable.ContainsKey($script:InitLang)) { $script:LangCode = $script:InitLang }
+Set-CoreLanguage $script:LangCode
 
 # ---------- 辅助函数 ----------
 function New-FlatButton([string]$text, [Drawing.Color]$backColor, [int]$width) {
@@ -217,7 +566,7 @@ function Update-Counts {
     $available = @($nodes | Where-Object { $_.State -ne 'idle' -and $_.State -ne 'testing' -and $_.State -ne 'timeout' -and $null -ne $_.Delay -and [int]$_.Delay -gt 0 }).Count
     $measured = @($nodes | Where-Object { $null -ne $_.Speed }).Count
     if ($script:CountLabel) {
-        $script:CountLabel.Text = "节点 $total · 已选 $selected · 延迟可用 $available · 已测速 $measured"
+        $script:CountLabel.Text = ((T 'LogCounts') -f $total, $selected, $available, $measured)
     }
 }
 
@@ -431,14 +780,14 @@ function Set-RowFromNode($row, $node) {
     $row.Cells['port'].Value = $(if ([int]$node.Port -gt 0) { [string]$node.Port } else { '-' })
 
     $delayText = ''
-    if ($node.State -eq 'timeout') { $delayText = '超时' }
+    if ($node.State -eq 'timeout') { $delayText = (T 'StTimeout') }
     elseif ($null -ne $node.Delay -and [int]$node.Delay -gt 0) { $delayText = [string][int]$node.Delay }
     $row.Cells['delay'].Value = $delayText
 
     $speedText = '-'
     if ($null -ne $node.Speed) { $speedText = ('{0:0.00}' -f [double]$node.Speed) }
     $row.Cells['speed'].Value = $speedText
-    $row.Cells['status'].Value = $node.Status
+    $row.Cells['status'].Value = (Get-StatusText ([string]$node.Status))
 
     $row.Cells['proto'].Style.ForeColor = Get-ProtocolColor $node.Protocol
     $row.Cells['proto'].Style.Font = $script:BoldFont
@@ -494,7 +843,7 @@ function Update-FilterVisibility {
 }
 
 function Update-SortGlyphs {
-    $base = @{ name = '节点名称'; proto = '协议'; delay = '延迟(ms)'; speed = '速度(MB/s)' }
+    $base = @{ name = (T 'ColName'); proto = (T 'ColProto'); delay = (T 'ColDelay'); speed = (T 'ColSpeed') }
     foreach ($key in $base.Keys) {
         $text = $base[$key]
         if ($script:SortCol -eq $key) {
@@ -570,9 +919,9 @@ function Save-SubUrl([string]$url) {
         if ($null -eq $item.enabled) { $item.enabled = $true }
         $json = $cfg | ConvertTo-Json -Depth 12
         [IO.File]::WriteAllText($ConfigPath, $json, (New-Object Text.UTF8Encoding($false)))
-        Add-Log '订阅链接已保存到 nodeConfig.json（原文件备份为 nodeConfig.json.bak）' 'info'
+        Add-Log (T 'LogSubSaved') 'info'
     } catch {
-        Add-Log "保存订阅链接失败：$($_.Exception.Message)" 'warn'
+        Add-Log ((T 'LogSubSaveFail') -f $_.Exception.Message) 'warn'
     }
 }
 
@@ -654,7 +1003,7 @@ function Load-LatestResult {
         $script:HistoryLoaded = $true
         Rebuild-Grid
         Update-Counts
-        Add-Log ("已载入上次结果（{0}，{1} 个节点）；拉取订阅后将替换为最新节点。" -f $latest.LastWriteTime.ToString('yyyy-MM-dd HH:mm'), $list.Count) 'info'
+        Add-Log ((T 'LogLoadedLast') -f $latest.LastWriteTime.ToString('yyyy-MM-dd HH:mm'), $list.Count) 'info'
     } catch { }
 }
 
@@ -674,7 +1023,7 @@ function Log-ResultComparison {
                 if ($pct -gt 5) { $up++ } elseif ($pct -lt -5) { $down++ } else { $same++ }
             }
             if ($compared -gt 0) {
-                Add-Log ("与上次结果对比（{0} 个可比节点）：速度上升 {1}、下降 {2}、基本持平 {3}，平均变化 {4:+0.0;-0.0;0.0}%" -f $compared, $up, $down, $same, ($sumPct / $compared)) 'info'
+                Add-Log ((T 'LogCompare') -f $compared, $up, $down, $same, ($sumPct / $compared)) 'info'
             }
         }
         $snapshot = @{}
@@ -689,10 +1038,11 @@ function Log-ResultComparison {
 
 # ---------- 后台工作脚本 ----------
 $script:FetchWorker = @'
-param($Root, $Url, $CoreLibPath, $Sync)
+param($Root, $Url, $CoreLibPath, $Sync, $LangCode)
 $ErrorActionPreference = 'Stop'
 try {
     . $CoreLibPath
+    Set-CoreLanguage $LangCode
     $fetched = Get-SubscriptionText -Root $Root -Url $Url -CancelFlag $Sync
     $parsed = $fetched.Parsed
     if (-not $parsed) { $parsed = Convert-SubscriptionToNodes -Content $fetched.Content }
@@ -703,9 +1053,26 @@ try {
 '@
 
 $script:MeasureWorker = @'
-param($Root, $CoreLibPath, $CoreExe, $NodeData, $MixedPort, $ApiPort, $TestMB, $DelayTimeout, $SpeedTimeout, $SkipSpeed, $TopN, $Sync, $WorkDir)
+param($Root, $CoreLibPath, $CoreExe, $NodeData, $MixedPort, $ApiPort, $TestMB, $DelayTimeout, $SpeedTimeout, $SkipSpeed, $TopN, $Sync, $WorkDir, $LangCode, $LangTable)
 $ErrorActionPreference = 'Stop'
 . $CoreLibPath
+Set-CoreLanguage $LangCode
+function T([string]$key) {
+    $tbl = $LangTable[$LangCode]
+    if ($tbl -and $tbl.ContainsKey($key)) { return [string]$tbl[$key] }
+    if ($LangTable['zh-CN'].ContainsKey($key)) { return [string]$LangTable['zh-CN'][$key] }
+    return $key
+}
+$script:StatusKeys = @{
+    '待测' = 'StPending'; '超时' = 'StTimeout'; '延迟超时' = 'StDelayTimeout'; '延迟可用' = 'StDelayOk'
+    '仅延迟' = 'StLatencyOnly'; '配置错误已剔除' = 'StConfigRemoved'; '未测速（延迟靠后）' = 'StNotTested'
+    '已停止' = 'StStopped'; '失败' = 'StFailed'; '测速失败' = 'StSpeedFailed'; '超时（部分）' = 'StPartialTimeout'
+    '完成' = 'StDone'
+}
+function TS([string]$status) {
+    if ($script:StatusKeys.ContainsKey($status)) { return (T $script:StatusKeys[$status]) }
+    return $status
+}
 # .NET Framework 默认同主机连接上限只有 2，不调高延迟并发会被框架排队
 try { [Net.ServicePointManager]::DefaultConnectionLimit = 32 } catch { }
 $proc = $null
@@ -732,7 +1099,7 @@ try {
     $pre = Test-Nodes $activeNodes
     if (-not $pre.Ok) {
         $preFirst = (@($pre.Output -split "`r?`n" | Where-Object { $_.Trim() }) | Select-Object -First 1)
-        Emit-Log ("配置预检未通过，正在定位并剔除坏节点...（{0}）" -f $preFirst) 'warn'
+        Emit-Log ((T 'LogPreflightFail') -f $preFirst) 'warn'
         $suspects = @($activeNodes | Where-Object { $pre.Output -and $pre.Output.Contains([string]$_.Name) })
         $resolved = $false
         if ($suspects.Count -gt 0 -and $suspects.Count -lt $activeNodes.Count) {
@@ -764,11 +1131,11 @@ try {
         if ($activeNodes.Count -eq 0 -or $removedNames.Count -gt ($allNodes.Count / 2)) {
             # 预检把大半节点都判坏，多半是预检本身不可靠（如内核启动环境问题），
             # 此时不剔除，交给内核正式启动时报错，避免整场被误杀
-            Emit-Log '预检结果异常（大半节点被判坏），已跳过剔除，按全部节点继续。' 'warn'
+            Emit-Log (T 'LogPreflightAnomaly') 'warn'
             $activeNodes = $allNodes
             $removedNames = @()
         }
-        Emit-Log ("已剔除 {0} 个配置异常节点：{1}" -f $removedNames.Count, ($removedNames -join '、')) 'warn'
+        Emit-Log ((T 'LogRemovedBad') -f $removedNames.Count, ($removedNames -join (T 'LogListSep'))) 'warn'
     }
 
     $configText = New-CoreConfigText $activeNodes $MixedPort $ApiPort $secret $proxyUser $proxyPass
@@ -793,7 +1160,7 @@ try {
         } catch { }
     }
     if (-not $ready) {
-        if ($Sync.Stop) { throw '测速已停止' }
+        if ($Sync.Stop) { throw (T 'LogMeasureStoppedThrow') }
         $detail = ''
         foreach ($log in @($stderr, $stdout)) {
             if (-not (Test-Path $log)) { continue }
@@ -802,7 +1169,7 @@ try {
             if ($errorLine.Count -gt 0) { $detail = $errorLine[0]; break }
             elseif ($lines.Count -gt 0 -and -not $detail) { $detail = $lines[-1] }
         }
-        throw "内核启动失败：$detail"
+        throw ((T 'LogCoreStartFail') -f $detail)
     }
     Emit @{ Type = 'core_ready'; MixedPort = $MixedPort; ApiPort = $ApiPort }
 
@@ -834,8 +1201,8 @@ try {
     }
 
     # ---------- 阶段一：延迟并发（8 并发；成功且 <=3000ms 的节点测满 3 次取中位数） ----------
-    Emit @{ Type = 'phase'; Text = '阶段一：并发测延迟'; ProgressMax = $(if ($SkipSpeed) { $total } else { $total * 2 }) }
-    Emit-Log ("阶段一：{0} 个节点并发测延迟（8 并发，低延迟节点测 3 次取中位数）" -f $activeNodes.Count) 'step'
+    Emit @{ Type = 'phase'; Text = (T 'LogPhase1'); ProgressMax = $(if ($SkipSpeed) { $total } else { $total * 2 }) }
+    Emit-Log ((T 'LogPhase1Log') -f $activeNodes.Count) 'step'
     $samples = @{}
     $eligible = @{}
     $queue = New-Object System.Collections.ArrayList
@@ -958,7 +1325,7 @@ try {
             Emit @{ Type = 'result'; Name = $name; Index = $resultIndex; Total = $total; Delay = $rowsByName[$name]._d; Speed = $null; SpeedState = '未测速（延迟靠后）' }
         }
         if (-not $Sync.Stop -and $topNodes.Count -gt 0) {
-            Emit-Log ("阶段二：延迟前 {0} 名测下载速度（每节点 {1} MB，低速自动早停；速度已扣除首字节等待时间）" -f $topNodes.Count, $TestMB) 'step'
+            Emit-Log ((T 'LogPhase2Log') -f $topNodes.Count, $TestMB) 'step'
         }
         $speedDone = 0
         foreach ($node in $topNodes) {
@@ -1038,8 +1405,8 @@ try {
     $mdPath = ''
     $csvPath = ''
     if ($results.Count -gt 0) {
-        $md = "# 订阅测速结果 $stamp`r`n`r`n节点总数: $($results.Count)   延迟可用: $available   完成测速: $measured`r`n`r`n| 节点 | 协议 | 延迟(ms) | 速度(MB/s) | 状态 |`r`n|---|---|---|---|---|`r`n"
-        foreach ($r in $sorted) { $md += "| $(ConvertTo-MdCell $r.节点) | $($r.协议) | $($r.延迟ms) | $($r.速度MBps) | $($r.状态) |`r`n" }
+        $md = '# ' + ((T 'MdTitle') -f $stamp) + "`r`n`r`n" + ((T 'MdSummary') -f $results.Count, $available, $measured) + "`r`n`r`n| " + (T 'ColName') + ' | ' + (T 'ColProto') + ' | ' + (T 'ColDelay') + ' | ' + (T 'ColSpeed') + ' | ' + (T 'ColStatus') + " |`r`n|---|---|---|---|---|`r`n"
+        foreach ($r in $sorted) { $md += "| $(ConvertTo-MdCell $r.节点) | $($r.协议) | $(if ($r.延迟ms -eq '超时') { T 'StTimeout' } else { $r.延迟ms }) | $($r.速度MBps) | $(TS ([string]$r.状态)) |`r`n" }
         $resultDir = Join-Path $Root '测速结果'
         if (-not (Test-Path -LiteralPath $resultDir)) { [void](New-Item -ItemType Directory -Path $resultDir -Force) }
         $mdPath = Join-Path $resultDir "测速结果_$stamp.md"
@@ -1082,7 +1449,7 @@ function Handle-WorkerEvent($ev) {
     if (-not $ev) { return }
     switch ($ev.Type) {
         'core_ready' {
-            Add-Log ("mihomo 内核已就绪（混合端口 {0}，控制端口 {1}，已启用随机鉴权）" -f $ev.MixedPort, $ev.ApiPort) 'ok'
+            Add-Log ((T 'LogCoreReady') -f $ev.MixedPort, $ev.ApiPort) 'ok'
         }
         'log' {
             Add-Log ([string]$ev.Message) ([string]$ev.Level)
@@ -1111,9 +1478,9 @@ function Handle-WorkerEvent($ev) {
                 }
                 Update-NodeRow $n
                 if ($delay -le 0) {
-                    Add-Log ("[延迟 {0}/{1}] {2}  {3}" -f $ev.Index, $ev.Total, $n.Name, $n.Status) 'fail'
+                    Add-Log ((T 'LogDelayFail') -f $ev.Index, $ev.Total, $n.Name, (Get-StatusText ([string]$n.Status))) 'fail'
                 } else {
-                    Add-Log ("[延迟 {0}/{1}] {2}  {3}ms" -f $ev.Index, $ev.Total, $n.Name, $delay) 'info'
+                    Add-Log ((T 'LogDelayOk') -f $ev.Index, $ev.Total, $n.Name, $delay) 'info'
                 }
             }
             $script:Processed++
@@ -1129,7 +1496,7 @@ function Handle-WorkerEvent($ev) {
                 $n.Speed = $null
                 Update-NodeRow $n
             }
-            Set-Status ("阶段二测速 [{0}/{1}]：{2}" -f $ev.Index, $ev.Total, (Get-DisplayName ([string]$ev.Name)))
+            Set-Status ((T 'StatusPhase2') -f $ev.Index, $ev.Total, (Get-DisplayName ([string]$ev.Name)))
         }
         'result' {
             $node = $script:RowMap[$ev.Name]
@@ -1168,9 +1535,9 @@ function Handle-WorkerEvent($ev) {
                 if ($delay -le 0) {
                     # 延迟超时已在阶段一记录，这里不重复
                 } elseif ($null -eq $ev.Speed) {
-                    Add-Log ("[测速] {0}  {1}ms  {2}" -f $n.Name, $delay, $n.Status) 'info'
+                    Add-Log ((T 'LogSpeedLine') -f $n.Name, $delay, (Get-StatusText ([string]$n.Status))) 'info'
                 } else {
-                    Add-Log ("[测速] {0}  {1}ms  {2:0.00} MB/s{3}" -f $n.Name, $delay, [double]$ev.Speed, $(if ($speedState -eq '超时（部分）') { '（部分）' } else { '' })) $(if ($n.State -eq 'slow') { 'warn' } else { 'ok' })
+                    Add-Log ((T 'LogSpeedOk') -f $n.Name, $delay, [double]$ev.Speed, $(if ($speedState -eq '超时（部分）') { T 'StPartialSuffix' } else { '' })) $(if ($n.State -eq 'slow') { 'warn' } else { 'ok' })
                 }
             }
             $script:Processed++
@@ -1179,7 +1546,7 @@ function Handle-WorkerEvent($ev) {
         }
         'error' {
             $script:WorkerError = [string]$ev.Message
-            Add-Log ("测速失败：{0}" -f $ev.Message) 'fail'
+            Add-Log ((T 'LogMeasureFail') -f $ev.Message) 'fail'
         }
         'done' {
             $script:DoneEvent = $ev
@@ -1219,22 +1586,22 @@ function Complete-Fetch($result, [string]$errText) {
     $script:Mode = ''
     $script:Progress.Style = [System.Windows.Forms.ProgressBarStyle]::Continuous
     $script:Progress.Value = 0
-    if ($errText) { Add-Log "拉取线程异常：$errText" 'fail' }
+    if ($errText) { Add-Log ((T 'LogFetchThreadErr') -f $errText) 'fail' }
     $res = $null
     if ($result -and @($result).Count -gt 0) { $res = @($result)[0] }
     if (-not $res) {
-        Add-Log '订阅拉取失败：没有返回结果。' 'fail'
-        Set-Status '订阅拉取失败'
+        Add-Log (T 'LogFetchNoResult') 'fail'
+        Set-Status (T 'StatusFetchFailed')
         Update-UiState
         return
     }
     if (-not $res.Ok) {
-        if ([string]$res.Error -eq '拉取已取消') {
-            Add-Log '拉取已取消。' 'warn'
-            Set-Status '拉取已取消'
+        if ([string]$res.Error -eq (LT 'CoreFetchCancelled')) {
+            Add-Log (T 'LogFetchCancelled') 'warn'
+            Set-Status (T 'StatusFetchCancelled')
         } else {
-            Add-Log ("订阅拉取失败：{0}" -f $res.Error) 'fail'
-            Set-Status '订阅拉取失败，请检查订阅链接或网络'
+            Add-Log ((T 'LogFetchFailed') -f $res.Error) 'fail'
+            Set-Status (T 'StatusFetchFailedHint')
         }
         Update-UiState
         return
@@ -1274,21 +1641,21 @@ function Complete-Fetch($result, [string]$errText) {
     $counts = @{}
     foreach ($n in $script:Nodes) { $counts[$n.Protocol] = 1 + [int]$counts[$n.Protocol] }
     $summary = (@($counts.Keys | Sort-Object | ForEach-Object { "$_=$($counts[$_])" })) -join '  '
-    Add-Log ("解析完成：{0} 个节点  {1}" -f $script:Nodes.Count, $summary) 'ok'
+    Add-Log ((T 'LogParsed') -f $script:Nodes.Count, $summary) 'ok'
     $script:HistoryLoaded = $false
     if ($res.Stats) {
         $badCount = 0; $infoCount = 0
         try { $badCount = [int]$res.Stats.bad } catch { }
         try { $infoCount = [int]$res.Stats.info } catch { }
         if ($badCount -gt 0 -or $infoCount -gt 0) {
-            Add-Log ("解析跳过：信息节点 {0} 个，格式错误 {1} 个" -f $infoCount, $badCount) 'warn'
+            Add-Log ((T 'LogParseSkipped') -f $infoCount, $badCount) 'warn'
         }
     }
     if ($res.UserInfo) {
         $traffic = Format-SubscriptionUserInfo ([string]$res.UserInfo)
-        if ($traffic) { Add-Log ("订阅流量：{0}" -f $traffic) 'info' }
+        if ($traffic) { Add-Log ((T 'LogTraffic') -f $traffic) 'info' }
     }
-    Set-Status ("共 {0} 个节点，已全部勾选。设置参数后点击「开始测速」。" -f $script:Nodes.Count)
+    Set-Status ((T 'StatusFetched') -f $script:Nodes.Count)
     Update-Counts
     Update-UiState
 }
@@ -1300,25 +1667,25 @@ function Complete-Measure($result, [string]$errText) {
     }
     $script:Busy = $false
     $script:Mode = ''
-    if ($errText) { Add-Log "测速线程异常：$errText" 'fail' }
+    if ($errText) { Add-Log ((T 'LogMeasureThreadErr') -f $errText) 'fail' }
     $done = $script:DoneEvent
     if ($done) {
-        if ($done.Stopped) { Add-Log ("测速已停止：已测 {0} 个，延迟可用 {1}，完成测速 {2}" -f $done.Total, $done.Available, $done.Measured) 'warn' }
-        else { Add-Log ("测速结束：共 {0} 个，延迟可用 {1}，完成测速 {2}" -f $done.Total, $done.Available, $done.Measured) 'step' }
-        if ($done.Md) { Add-Log "结果已保存：$($done.Md)" 'ok' }
-        if ($done.Csv) { Add-Log "结果已保存：$($done.Csv)" 'ok' }
-        if ($done.Cleaned) { Add-Log '临时目录已清理（含节点凭据的配置已删除）。' 'info' }
-        elseif ($script:WorkDir) { Add-Log "诊断目录（已删除含凭据的配置）：$($script:WorkDir)" 'info' }
+        if ($done.Stopped) { Add-Log ((T 'LogMeasureStoppedSummary') -f $done.Total, $done.Available, $done.Measured) 'warn' }
+        else { Add-Log ((T 'LogMeasureDoneSummary') -f $done.Total, $done.Available, $done.Measured) 'step' }
+        if ($done.Md) { Add-Log ((T 'LogResultSaved') -f $done.Md) 'ok' }
+        if ($done.Csv) { Add-Log ((T 'LogResultSaved') -f $done.Csv) 'ok' }
+        if ($done.Cleaned) { Add-Log (T 'LogTempCleaned') 'info' }
+        elseif ($script:WorkDir) { Add-Log ((T 'LogDiagDir') -f $script:WorkDir) 'info' }
         Log-ResultComparison
         $script:Progress.Value = $script:Progress.Maximum
         if (@($script:Nodes | Where-Object { $_.State -ne 'idle' -and $_.State -ne 'testing' }).Count -gt 0) {
             Sort-Nodes 'speed' $true
         }
-        Set-Status '测速完成，可按速度/延迟点击表头排序，或点击「导出结果」。'
+        Set-Status (T 'StatusMeasureDone')
     } elseif ($script:WorkerError) {
-        Set-Status ('测速失败：' + $script:WorkerError)
+        Set-Status ((T 'LogMeasureFail') -f $script:WorkerError)
     } else {
-        Set-Status '测速结束'
+        Set-Status (T 'StatusMeasureEnded')
     }
     $script:Progress.Style = [System.Windows.Forms.ProgressBarStyle]::Continuous
     $script:Sync = $null
@@ -1333,11 +1700,11 @@ function Start-Fetch {
     if ($script:Busy) { return }
     $url = $script:UrlBox.Text.Trim()
     if (-not $url) {
-        [System.Windows.Forms.MessageBox]::Show('请先填写订阅链接。', 'nodesCatch', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show((T 'MsgFillUrl'), 'nodesCatch', 'OK', 'Information') | Out-Null
         return
     }
     if (-not (Test-Path -LiteralPath $Core)) {
-        [System.Windows.Forms.MessageBox]::Show("找不到内核：$Core", 'nodesCatch', 'OK', 'Error') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show(((T 'MsgCoreNotFound') -f $Core), 'nodesCatch', 'OK', 'Error') | Out-Null
         return
     }
     $script:PendingFetchUrl = $url
@@ -1352,8 +1719,8 @@ function Start-Fetch {
     $script:SelectAll.Checked = $true
     $script:GridUpdating = $false
     $script:Progress.Style = [System.Windows.Forms.ProgressBarStyle]::Marquee
-    Add-Log ("开始拉取订阅：{0}" -f (Get-SafeUrl $url)) 'step'
-    Set-Status '正在拉取订阅并解析节点...'
+    Add-Log ((T 'LogFetchStart') -f (Get-SafeUrl $url)) 'step'
+    Set-Status (T 'StatusFetching')
     Update-UiState
 
     $rs = [System.Management.Automation.Runspaces.RunspaceFactory]::CreateRunspace()
@@ -1361,7 +1728,7 @@ function Start-Fetch {
     $rs.Open()
     $ps = [powershell]::Create()
     $ps.Runspace = $rs
-    [void]$ps.AddScript($script:FetchWorker).AddArgument($Root).AddArgument($url).AddArgument($CoreLib).AddArgument($script:Sync)
+    [void]$ps.AddScript($script:FetchWorker).AddArgument($Root).AddArgument($url).AddArgument($CoreLib).AddArgument($script:Sync).AddArgument($script:LangCode)
     $script:Rs = $rs
     $script:PS = $ps
     $script:Handle = $ps.BeginInvoke()
@@ -1372,15 +1739,15 @@ function Start-Measure {
     if ($script:Busy) { return }
     $selected = @($script:Nodes | Where-Object { $_.Selected })
     if ($selected.Count -eq 0) {
-        [System.Windows.Forms.MessageBox]::Show('请先勾选要测速的节点。', 'nodesCatch', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show((T 'MsgSelectNodes'), 'nodesCatch', 'OK', 'Information') | Out-Null
         return
     }
     if (-not (Test-Path -LiteralPath $Core)) {
-        [System.Windows.Forms.MessageBox]::Show("找不到内核：$Core", 'nodesCatch', 'OK', 'Error') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show(((T 'MsgCoreNotFound') -f $Core), 'nodesCatch', 'OK', 'Error') | Out-Null
         return
     }
     if (@($selected | Where-Object { -not $_.Yaml }).Count -gt 0) {
-        [System.Windows.Forms.MessageBox]::Show('当前列表是上次测速的历史结果，没有节点配置。请先点击「拉取节点」再测速。', 'nodesCatch', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show((T 'MsgHistoryOnly'), 'nodesCatch', 'OK', 'Information') | Out-Null
         return
     }
     Save-UiSettings
@@ -1421,8 +1788,8 @@ function Start-Measure {
     $script:Progress.Minimum = 0
     $script:Progress.Maximum = $(if ($script:SkipSpeed) { $selected.Count } else { $selected.Count * 2 })
     $script:Progress.Value = 0
-    Add-Log ("开始测速：{0} 个节点，每个 {1} MB，延迟超时 {2}s{3}" -f $selected.Count, $testMB, $delayTimeout, $(if ($script:SkipSpeed) { '，仅测延迟' } else { "，测速前 $topN 名" })) 'step'
-    Set-Status '正在启动 mihomo 内核...'
+    Add-Log ((T 'LogMeasureStart') -f $selected.Count, $testMB, $delayTimeout, $(if ($script:SkipSpeed) { T 'LogMeasureStartLatencyOnly' } else { (T 'LogMeasureStartTop') -f $topN })) 'step'
+    Set-Status (T 'StatusCoreStarting')
     Update-Counts
     Update-UiState
 
@@ -1431,7 +1798,7 @@ function Start-Measure {
     $rs.Open()
     $ps = [powershell]::Create()
     $ps.Runspace = $rs
-    [void]$ps.AddScript($script:MeasureWorker).AddArgument($Root).AddArgument($CoreLib).AddArgument($Core).AddArgument($nodeData).AddArgument($mixedPort).AddArgument($apiPort).AddArgument($testMB).AddArgument($delayTimeout).AddArgument($speedTimeout).AddArgument([bool]$script:SkipSpeed).AddArgument($topN).AddArgument($sync).AddArgument($workDir)
+    [void]$ps.AddScript($script:MeasureWorker).AddArgument($Root).AddArgument($CoreLib).AddArgument($Core).AddArgument($nodeData).AddArgument($mixedPort).AddArgument($apiPort).AddArgument($testMB).AddArgument($delayTimeout).AddArgument($speedTimeout).AddArgument([bool]$script:SkipSpeed).AddArgument($topN).AddArgument($sync).AddArgument($workDir).AddArgument($script:LangCode).AddArgument($script:LangTable)
     $script:Rs = $rs
     $script:PS = $ps
     $script:Handle = $ps.BeginInvoke()
@@ -1442,11 +1809,11 @@ function Stop-Measure {
     if ($script:Sync -and $script:Busy) {
         $script:Sync.Stop = $true
         if ($script:Mode -eq 'fetch') {
-            Add-Log '已请求停止拉取...' 'warn'
+            Add-Log (T 'LogStopFetch') 'warn'
         } else {
-            Add-Log '已请求停止，正在等待当前阶段收尾...' 'warn'
+            Add-Log (T 'LogStopMeasure') 'warn'
         }
-        Set-Status '正在停止...'
+        Set-Status (T 'StatusStopping')
         $script:StopBtn.Enabled = $false
     }
 }
@@ -1454,13 +1821,13 @@ function Stop-Measure {
 function Export-Results {
     $doneNodes = @($script:Nodes | Where-Object { $_.State -ne 'idle' -and $_.State -ne 'testing' })
     if ($doneNodes.Count -eq 0) {
-        [System.Windows.Forms.MessageBox]::Show('还没有测速结果。', 'nodesCatch', 'OK', 'Information') | Out-Null
+        [System.Windows.Forms.MessageBox]::Show((T 'MsgNoResults'), 'nodesCatch', 'OK', 'Information') | Out-Null
         return
     }
     $dlg = New-Object System.Windows.Forms.SaveFileDialog
-    $dlg.Title = '导出测速结果'
+    $dlg.Title = (T 'DlgExportTitle')
     $dlg.FileName = ('测速结果_{0}.csv' -f (Get-Date -Format 'yyyyMMdd_HHmmss'))
-    $dlg.Filter = 'CSV 文件 (*.csv)|*.csv|Markdown 文件 (*.md)|*.md'
+    $dlg.Filter = (T 'DlgFilter')
     $resultDir = Join-Path $Root '测速结果'
     if (Test-Path -LiteralPath $resultDir) { $dlg.InitialDirectory = $resultDir }
     if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
@@ -1477,13 +1844,13 @@ function Export-Results {
         }
     })
     if ($path.ToLowerInvariant().EndsWith('.md')) {
-        $md = "| 节点 | 协议 | 延迟(ms) | 速度(MB/s) | 状态 |`r`n|---|---|---|---|---|`r`n"
-        foreach ($r in $rows) { $md += "| $(ConvertTo-MdCell ([string]$r.节点)) | $($r.协议) | $($r.延迟ms) | $($r.速度MBps) | $($r.状态) |`r`n" }
+        $md = '| ' + (T 'ColName') + ' | ' + (T 'ColProto') + ' | ' + (T 'ColDelay') + ' | ' + (T 'ColSpeed') + ' | ' + (T 'ColStatus') + " |`r`n|---|---|---|---|---|`r`n"
+        foreach ($r in $rows) { $md += "| $(ConvertTo-MdCell ([string]$r.节点)) | $($r.协议) | $(if ($r.延迟ms -eq '超时') { T 'StTimeout' } else { $r.延迟ms }) | $($r.速度MBps) | $(Get-StatusText ([string]$r.状态)) |`r`n" }
         [IO.File]::WriteAllText($path, $md, (New-Object Text.UTF8Encoding($false)))
     } else {
         $rows | Export-Csv -Path $path -NoTypeInformation -Encoding UTF8
     }
-    Add-Log "已导出结果：$path" 'ok'
+    Add-Log ((T 'LogExported') -f $path) 'ok'
 }
 
 # ---------- 界面 ----------
@@ -1852,17 +2219,17 @@ $copyItem.Add_Click({
     if (-not $node) { return }
     $text = ''
     $kind = ''
-    if ($node.Link) { $text = [string]$node.Link; $kind = '原始链接' }
-    elseif ($node.Yaml) { $text = [string]$node.Yaml; $kind = 'YAML 配置块' }
+    if ($node.Link) { $text = [string]$node.Link; $kind = (T 'LogCopyKindLink') }
+    elseif ($node.Yaml) { $text = [string]$node.Yaml; $kind = (T 'LogCopyKindYaml') }
     if (-not $text) {
-        Add-Log '该节点没有可复制的链接或配置（历史结果需先拉取订阅）。' 'warn'
+        Add-Log (T 'LogCopyNone') 'warn'
         return
     }
     try {
         [System.Windows.Forms.Clipboard]::SetText($text)
-        Add-Log ("已复制节点「{0}」的{1}到剪贴板。" -f $node.Name, $kind) 'ok'
+        Add-Log ((T 'LogCopied') -f $node.Name, $kind) 'ok'
     } catch {
-        Add-Log ("复制失败：{0}" -f $_.Exception.Message) 'fail'
+        Add-Log ((T 'LogCopyFail') -f $_.Exception.Message) 'fail'
     }
 })
 [void]$script:GridMenu.Items.Add($copyItem)
@@ -1914,7 +2281,7 @@ $script:StatusLabel.ForeColor = [Drawing.Color]::FromArgb(51, 65, 85)
 [void]$status.Items.Add($script:StatusLabel)
 
 $script:CountLabel = New-Object System.Windows.Forms.ToolStripStatusLabel
-$script:CountLabel.Text = '节点 0 · 已选 0 · 延迟可用 0 · 已测速 0'
+$script:CountLabel.Text = ((T 'LogCounts') -f 0, 0, 0, 0)
 $script:CountLabel.ForeColor = $ColMuted
 [void]$status.Items.Add($script:CountLabel)
 
@@ -1930,6 +2297,7 @@ $bottom.Controls.Add($status, 0, 1)
 
 # ---------- 语言切换 ----------
 function Apply-Language {
+    Set-CoreLanguage $script:LangCode
     $form.Text = (T 'Title')
     $title.Text = (T 'AppTitle')
     $subTitle.Text = (T 'SubTitle')
@@ -1959,6 +2327,9 @@ function Apply-Language {
     $colStatus.HeaderText = (T 'ColStatus')
     $copyItem.Text = (T 'CopyNode')
     if (-not $script:Busy) { $script:StatusLabel.Text = (T 'Ready') }
+    Update-Counts
+    Update-SortGlyphs
+    foreach ($n in @($script:Nodes)) { Update-NodeRow $n }
     # 第二行按标签实际宽度顺序排布，避免长文案语言下重叠
     $x = 380
     foreach ($pair in @(@($lblSize, 54), @($script:SizeNum, 50), @($lblMB, 54), @($lblTimeout, 54), @($script:TimeoutNum, 50), @($lblSec, 54), @($lblTopN, 54), @($script:TopNum, 50), @($lblTopUnit, 54))) {
@@ -2069,19 +2440,19 @@ $script:SelectAll.Add_CheckedChanged({
 
 $form.Add_Shown({
     $form.Activate()
-    Add-Log '节点自动测速工具 V2.2 已启动（mihomo 内核）' 'step'
+    Add-Log (T 'LogStarted') 'step'
     try {
         $ver = (& $Core -v 2>&1 | Select-Object -First 1)
-        if ($ver) { Add-Log ("内核版本：{0}" -f $ver) 'info' }
+        if ($ver) { Add-Log ((T 'LogCoreVersion') -f $ver) 'info' }
     } catch { }
-    Add-Log ("工作目录：{0}" -f $Root) 'info'
+    Add-Log ((T 'LogWorkDir') -f $Root) 'info'
     Load-LatestResult
     if ($script:InitUrl -and -not $NoAutoFetch) {
         $script:UrlBox.Text = $script:InitUrl
         Start-Fetch
     } else {
-        Set-Status '请填写订阅链接后点击「拉取节点」。'
-        Add-Log '未自动拉取订阅：请填写订阅链接后点击「拉取节点」。' 'info'
+        Set-Status (T 'StatusFillUrl')
+        Add-Log (T 'LogNoAutoFetch') 'info'
         Update-UiState
     }
 })
