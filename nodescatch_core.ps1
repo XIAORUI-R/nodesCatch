@@ -211,7 +211,8 @@ function Test-CoreConfigText([string]$CoreExe, [string]$WorkDir, [string]$Config
     $errPath = Join-Path $WorkDir 'preflight.stderr.log'
     try {
         [IO.File]::WriteAllText($testPath, $ConfigText, (New-Object Text.UTF8Encoding($false)))
-        $arguments = @('-t', '-d', ('"{0}"' -f $WorkDir), '-f', ('"{0}"' -f $testPath))
+        $coreDir = Split-Path -Parent $CoreExe
+        $arguments = @('-t', '-d', ('"{0}"' -f $coreDir), '-f', ('"{0}"' -f $testPath))
         $proc = Start-Process $CoreExe -ArgumentList $arguments -WorkingDirectory $WorkDir -PassThru -WindowStyle Hidden -RedirectStandardOutput $outPath -RedirectStandardError $errPath
         if (-not $proc.WaitForExit(20000)) {
             try { $proc.Kill() } catch { }
@@ -223,7 +224,8 @@ function Test-CoreConfigText([string]$CoreExe, [string]$WorkDir, [string]$Config
         foreach ($f in @($errPath, $outPath)) {
             if (Test-Path -LiteralPath $f) { $text += [IO.File]::ReadAllText($f, [Text.Encoding]::UTF8) }
         }
-        return [pscustomobject]@{ Ok = ($proc.ExitCode -eq 0); Output = $text }
+        $ok = ($proc.ExitCode -eq 0) -or ($text -match 'test is successful')
+        return [pscustomobject]@{ Ok = $ok; Output = $text }
     } catch {
         return [pscustomobject]@{ Ok = $false; Output = $_.Exception.Message }
     } finally {
