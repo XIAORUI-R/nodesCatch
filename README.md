@@ -1,3 +1,5 @@
+[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+
 # nodesCatch 节点自动测速工具
 
 Windows 上给机场订阅做节点测速的 PowerShell WinForms 工具，底层用 mihomo（Clash Meta）内核。
