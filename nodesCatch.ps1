@@ -51,6 +51,27 @@ $script:ButtonFont = New-Object Drawing.Font('Microsoft YaHei UI', 9, [Drawing.F
 $script:LogFont = New-Object Drawing.Font('Consolas', 9)
 $script:MonoFont = New-Object Drawing.Font('Consolas', 9)
 
+# ---------- 界面多语言 ----------
+$script:LangCode = 'zh-CN'
+$script:LangTable = @{
+    'zh-CN' = @{ Title = '节点自动测速工具(nodesCatch) - V2.2'; AppTitle = '节点自动测速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '订阅链接'; Show = '显示'; Hide = '隐藏'; Fetch = '拉取节点'; Filter = '筛选'; SelectAll = '全选'; SkipSpeed = '仅测延迟'; Size = '测速大小'; Timeout = '延迟超时'; Sec = '秒'; TopN = '测速前'; TopUnit = '名'; Start = '开始测速'; Stop = '停止'; Export = '导出结果'; ColSel = '选'; ColName = '节点名称'; ColProto = '协议'; ColServer = '服务器'; ColPort = '端口'; ColDelay = '延迟(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状态'; CopyNode = '复制此节点'; Ready = '就绪' }
+    'zh-TW' = @{ Title = '節點自動測速工具(nodesCatch) - V2.2'; AppTitle = '節點自動測速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 內核  ·  支援 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '訂閱連結'; Show = '顯示'; Hide = '隱藏'; Fetch = '拉取節點'; Filter = '篩選'; SelectAll = '全選'; SkipSpeed = '僅測延遲'; Size = '測速大小'; Timeout = '延遲逾時'; Sec = '秒'; TopN = '測速前'; TopUnit = '名'; Start = '開始測速'; Stop = '停止'; Export = '匯出結果'; ColSel = '選'; ColName = '節點名稱'; ColProto = '協議'; ColServer = '伺服器'; ColPort = '連接埠'; ColDelay = '延遲(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '狀態'; CopyNode = '複製此節點'; Ready = '就緒' }
+    'en' = @{ Title = 'Node Speed Test (nodesCatch) - V2.2'; AppTitle = 'Node Speed Test'; SubTitle = 'nodesCatch V2.2  ·  mihomo core  ·  Supports VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Subscription URL'; Show = 'Show'; Hide = 'Hide'; Fetch = 'Fetch Nodes'; Filter = 'Filter'; SelectAll = 'Select All'; SkipSpeed = 'Latency Only'; Size = 'Test Size'; Timeout = 'Latency Timeout'; Sec = 's'; TopN = 'Speed-test Top'; TopUnit = 'nodes'; Start = 'Start Test'; Stop = 'Stop'; Export = 'Export Results'; ColSel = 'Sel'; ColName = 'Node Name'; ColProto = 'Protocol'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latency (ms)'; ColSpeed = 'Speed (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copy This Node'; Ready = 'Ready' }
+    'ja' = @{ Title = 'ノード自動速度テスト (nodesCatch) - V2.2'; AppTitle = 'ノード自動速度テスト'; SubTitle = 'nodesCatch V2.2  ·  mihomo コア  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 対応'; Url = 'サブスクリプションURL'; Show = '表示'; Hide = '非表示'; Fetch = 'ノード取得'; Filter = 'フィルター'; SelectAll = 'すべて選択'; SkipSpeed = '遅延のみ'; Size = 'テストサイズ'; Timeout = '遅延タイムアウト'; Sec = '秒'; TopN = '速度テスト上位'; TopUnit = '件'; Start = 'テスト開始'; Stop = '停止'; Export = '結果をエクスポート'; ColSel = '選択'; ColName = 'ノード名'; ColProto = 'プロトコル'; ColServer = 'サーバー'; ColPort = 'ポート'; ColDelay = '遅延(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状態'; CopyNode = 'このノードをコピー'; Ready = '準備完了' }
+    'ko' = @{ Title = '노드 자동 속도 테스트 (nodesCatch) - V2.2'; AppTitle = '노드 자동 속도 테스트'; SubTitle = 'nodesCatch V2.2  ·  mihomo 코어  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 지원'; Url = '구독 링크'; Show = '표시'; Hide = '숨기기'; Fetch = '노드 가져오기'; Filter = '필터'; SelectAll = '모두 선택'; SkipSpeed = '지연만 측정'; Size = '테스트 크기'; Timeout = '지연 제한 시간'; Sec = '초'; TopN = '속도 측정 상위'; TopUnit = '개'; Start = '테스트 시작'; Stop = '중지'; Export = '결과 내보내기'; ColSel = '선택'; ColName = '노드 이름'; ColProto = '프로토콜'; ColServer = '서버'; ColPort = '포트'; ColDelay = '지연(ms)'; ColSpeed = '속도(MB/s)'; ColStatus = '상태'; CopyNode = '이 노드 복사'; Ready = '준비 완료' }
+    'de' = @{ Title = 'Knoten-Geschwindigkeitstest (nodesCatch) - V2.2'; AppTitle = 'Knoten-Geschwindigkeitstest'; SubTitle = 'nodesCatch V2.2  ·  mihomo-Kern  ·  Unterstützt VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Abo-Link'; Show = 'Anzeigen'; Hide = 'Ausblenden'; Fetch = 'Knoten laden'; Filter = 'Filter'; SelectAll = 'Alle auswählen'; SkipSpeed = 'Nur Latenz'; Size = 'Testgröße'; Timeout = 'Latenz-Timeout'; Sec = 's'; TopN = 'Speedtest Top'; TopUnit = 'Knoten'; Start = 'Test starten'; Stop = 'Stopp'; Export = 'Ergebnisse exportieren'; ColSel = 'Ausw.'; ColName = 'Knotenname'; ColProto = 'Protokoll'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latenz (ms)'; ColSpeed = 'Geschwindigkeit (MB/s)'; ColStatus = 'Status'; CopyNode = 'Diesen Knoten kopieren'; Ready = 'Bereit' }
+    'fr' = @{ Title = 'Test de vitesse des nœuds (nodesCatch) - V2.2'; AppTitle = 'Test de vitesse des nœuds'; SubTitle = 'nodesCatch V2.2  ·  noyau mihomo  ·  Prend en charge VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Lien d''abonnement'; Show = 'Afficher'; Hide = 'Masquer'; Fetch = 'Récupérer les nœuds'; Filter = 'Filtre'; SelectAll = 'Tout sélectionner'; SkipSpeed = 'Latence uniquement'; Size = 'Taille du test'; Timeout = 'Délai de latence'; Sec = 's'; TopN = 'Test de vitesse : top'; TopUnit = 'nœuds'; Start = 'Démarrer le test'; Stop = 'Arrêter'; Export = 'Exporter les résultats'; ColSel = 'Sél.'; ColName = 'Nom du nœud'; ColProto = 'Protocole'; ColServer = 'Serveur'; ColPort = 'Port'; ColDelay = 'Latence (ms)'; ColSpeed = 'Vitesse (Mo/s)'; ColStatus = 'État'; CopyNode = 'Copier ce nœud'; Ready = 'Prêt' }
+    'es' = @{ Title = 'Prueba de velocidad de nodos (nodesCatch) - V2.2'; AppTitle = 'Prueba de velocidad de nodos'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Compatible con VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Enlace de suscripción'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Obtener nodos'; Filter = 'Filtro'; SelectAll = 'Seleccionar todo'; SkipSpeed = 'Solo latencia'; Size = 'Tamaño de prueba'; Timeout = 'Tiempo límite de latencia'; Sec = 's'; TopN = 'Prueba de velocidad: top'; TopUnit = 'nodos'; Start = 'Iniciar prueba'; Stop = 'Detener'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nombre del nodo'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Puerto'; ColDelay = 'Latencia (ms)'; ColSpeed = 'Velocidad (MB/s)'; ColStatus = 'Estado'; CopyNode = 'Copiar este nodo'; Ready = 'Listo' }
+    'pt' = @{ Title = 'Teste de velocidade de nós (nodesCatch) - V2.2'; AppTitle = 'Teste de velocidade de nós'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Suporta VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Link de assinatura'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Buscar nós'; Filter = 'Filtro'; SelectAll = 'Selecionar tudo'; SkipSpeed = 'Somente latência'; Size = 'Tamanho do teste'; Timeout = 'Tempo limite de latência'; Sec = 's'; TopN = 'Teste de velocidade: top'; TopUnit = 'nós'; Start = 'Iniciar teste'; Stop = 'Parar'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nome do nó'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Porta'; ColDelay = 'Latência (ms)'; ColSpeed = 'Velocidade (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copiar este nó'; Ready = 'Pronto' }
+    'ru' = @{ Title = 'Тест скорости узлов (nodesCatch) - V2.2'; AppTitle = 'Тест скорости узлов'; SubTitle = 'nodesCatch V2.2  ·  ядро mihomo  ·  Поддерживает VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Ссылка подписки'; Show = 'Показать'; Hide = 'Скрыть'; Fetch = 'Получить узлы'; Filter = 'Фильтр'; SelectAll = 'Выбрать все'; SkipSpeed = 'Только задержка'; Size = 'Размер теста'; Timeout = 'Тайм-аут задержки'; Sec = 'с'; TopN = 'Тест скорости: топ'; TopUnit = 'узлов'; Start = 'Начать тест'; Stop = 'Стоп'; Export = 'Экспорт результатов'; ColSel = 'Выб.'; ColName = 'Имя узла'; ColProto = 'Протокол'; ColServer = 'Сервер'; ColPort = 'Порт'; ColDelay = 'Задержка (мс)'; ColSpeed = 'Скорость (МБ/с)'; ColStatus = 'Статус'; CopyNode = 'Копировать этот узел'; Ready = 'Готово' }
+}
+function T([string]$key) {
+    $tbl = $script:LangTable[$script:LangCode]
+    if ($tbl -and $tbl.ContainsKey($key)) { return [string]$tbl[$key] }
+    if ($script:LangTable['zh-CN'].ContainsKey($key)) { return [string]$script:LangTable['zh-CN'][$key] }
+    return $key
+}
+
 # ---------- 初始配置 ----------
 $script:InitUrl = ''
 $script:InitTimeout = 8
@@ -74,6 +95,7 @@ $script:SkipSpeed = $false
 $script:InitSizeMB = 5
 $script:InitSkipSpeed = $false
 $script:InitFilter = ''
+$script:InitLang = 'zh-CN'
 $script:InitTopN = 15
 $script:InitWinW = 0
 $script:InitWinH = 0
@@ -103,6 +125,7 @@ if (Test-Path -LiteralPath $ConfigPath) {
             if ($null -ne $ui.topN -and [int]::TryParse([string]$ui.topN, [ref]$iv) -and $iv -ge 1 -and $iv -le 100) { $script:InitTopN = $iv }
             if ($null -ne $ui.skipSpeed) { $script:InitSkipSpeed = [bool]$ui.skipSpeed }
             if ($ui.filter) { $script:InitFilter = [string]$ui.filter }
+            if ($ui.Language -and $script:LangTable.ContainsKey([string]$ui.Language)) { $script:InitLang = [string]$ui.Language }
             if ($null -ne $ui.winW -and [int]::TryParse([string]$ui.winW, [ref]$iv) -and $iv -ge 1120) { $script:InitWinW = $iv }
             if ($null -ne $ui.winH -and [int]::TryParse([string]$ui.winH, [ref]$iv) -and $iv -ge 720) { $script:InitWinH = $iv }
             if ($null -ne $ui.winX -and [int]::TryParse([string]$ui.winX, [ref]$iv)) { $script:InitWinX = $iv }
@@ -110,6 +133,8 @@ if (Test-Path -LiteralPath $ConfigPath) {
         }
     } catch { }
 }
+
+if ($script:LangTable.ContainsKey($script:InitLang)) { $script:LangCode = $script:InitLang }
 
 # ---------- 辅助函数 ----------
 function New-FlatButton([string]$text, [Drawing.Color]$backColor, [int]$width) {
@@ -564,6 +589,7 @@ function Save-UiSettings {
             topN = [int]$script:TopNum.Value
             skipSpeed = [bool]$script:SkipChk.Checked
             filter = [string]$script:FilterBox.Text
+            Language = [string]$script:LangCode
             winW = [int]$(if ($form.WindowState -eq 'Normal') { $form.Width } else { $form.RestoreBounds.Width })
             winH = [int]$(if ($form.WindowState -eq 'Normal') { $form.Height } else { $form.RestoreBounds.Height })
             winX = [int]$(if ($form.WindowState -eq 'Normal') { $form.Location.X } else { $form.RestoreBounds.X })
@@ -1475,7 +1501,7 @@ public class NodesCatchAppId {
     [void][NodesCatchAppId]::SetCurrentProcessExplicitAppUserModelID('NodesCatch.SpeedTest.V21')
 } catch { }
 $form = New-Object System.Windows.Forms.Form
-$form.Text = '节点自动测速工具(nodesCatch) - V2.2'
+$form.Text = (T 'Title')
 $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.MinimumSize = New-Object Drawing.Size(1120, 720)
 $form.Font = $script:UiFont
@@ -1533,7 +1559,8 @@ $header.BackColor = $ColHeaderBg
 $top.Controls.Add($header, 0, 0)
 
 $title = New-Object System.Windows.Forms.Label
-$title.Text = '节点自动测速工具'
+$title.Name = 'title'
+$title.Text = (T 'AppTitle')
 $title.AutoSize = $true
 $title.ForeColor = [Drawing.Color]::White
 $title.Font = $script:HeaderFont
@@ -1542,7 +1569,8 @@ $title.Location = New-Object Drawing.Point(16, 8)
 $header.Controls.Add($title)
 
 $subTitle = New-Object System.Windows.Forms.Label
-$subTitle.Text = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'
+$subTitle.Name = 'subTitle'
+$subTitle.Text = (T 'SubTitle')
 $subTitle.AutoSize = $true
 $subTitle.ForeColor = $ColHeaderSub
 $subTitle.Font = $script:UiFont
@@ -1557,7 +1585,8 @@ $toolbar.BackColor = $ColWhite
 $top.Controls.Add($toolbar, 0, 1)
 
 $lblUrl = New-Object System.Windows.Forms.Label
-$lblUrl.Text = '订阅链接'
+$lblUrl.Name = 'lblUrl'
+$lblUrl.Text = (T 'Url')
 $lblUrl.AutoSize = $true
 $lblUrl.ForeColor = [Drawing.Color]::FromArgb(71, 85, 105)
 $lblUrl.Location = New-Object Drawing.Point(16, 16)
@@ -1573,19 +1602,20 @@ $script:UrlBox.PasswordChar = '●'
 $script:UrlBox.Text = $script:InitUrl
 $toolbar.Controls.Add($script:UrlBox)
 
-$script:ShowUrlBtn = New-GhostButton '显示' 56
+$script:ShowUrlBtn = New-GhostButton (T 'Show') 56
 $script:ShowUrlBtn.Location = New-Object Drawing.Point((1300 - 16 - 104 - 8 - 56), 9)
 $script:ShowUrlBtn.Anchor = 'Top,Right'
 $toolbar.Controls.Add($script:ShowUrlBtn)
 
-$script:FetchBtn = New-FlatButton '拉取节点' $ColAccent 104
+$script:FetchBtn = New-FlatButton (T 'Fetch') $ColAccent 104
 $script:FetchBtn.Location = New-Object Drawing.Point((1300 - 16 - 104), 9)
 $script:FetchBtn.Anchor = 'Top,Right'
 $script:FetchBtn.FlatAppearance.MouseOverBackColor = [Drawing.Color]::FromArgb(29, 78, 216)
 $toolbar.Controls.Add($script:FetchBtn)
 
 $lblFilter = New-Object System.Windows.Forms.Label
-$lblFilter.Text = '筛选'
+$lblFilter.Name = 'lblFilter'
+$lblFilter.Text = (T 'Filter')
 $lblFilter.AutoSize = $true
 $lblFilter.ForeColor = [Drawing.Color]::FromArgb(71, 85, 105)
 $lblFilter.Location = New-Object Drawing.Point(16, 54)
@@ -1600,7 +1630,7 @@ $script:FilterBox.BorderStyle = [System.Windows.Forms.BorderStyle]::FixedSingle
 $toolbar.Controls.Add($script:FilterBox)
 
 $script:SelectAll = New-Object System.Windows.Forms.CheckBox
-$script:SelectAll.Text = '全选'
+$script:SelectAll.Text = (T 'SelectAll')
 $script:SelectAll.AutoSize = $true
 $script:SelectAll.Checked = $true
 $script:SelectAll.ForeColor = [Drawing.Color]::FromArgb(51, 65, 85)
@@ -1609,7 +1639,7 @@ $script:SelectAll.UseVisualStyleBackColor = $true
 $toolbar.Controls.Add($script:SelectAll)
 
 $script:SkipChk = New-Object System.Windows.Forms.CheckBox
-$script:SkipChk.Text = '仅测延迟'
+$script:SkipChk.Text = (T 'SkipSpeed')
 $script:SkipChk.AutoSize = $true
 $script:SkipChk.ForeColor = [Drawing.Color]::FromArgb(51, 65, 85)
 $script:SkipChk.Checked = $script:InitSkipSpeed
@@ -1618,7 +1648,8 @@ $script:SkipChk.UseVisualStyleBackColor = $true
 $toolbar.Controls.Add($script:SkipChk)
 
 $lblSize = New-Object System.Windows.Forms.Label
-$lblSize.Text = '测速大小'
+$lblSize.Name = 'lblSize'
+$lblSize.Text = (T 'Size')
 $lblSize.AutoSize = $true
 $lblSize.ForeColor = [Drawing.Color]::FromArgb(71, 85, 105)
 $lblSize.Location = New-Object Drawing.Point(380, 54)
@@ -1641,7 +1672,8 @@ $lblMB.Location = New-Object Drawing.Point(498, 54)
 $toolbar.Controls.Add($lblMB)
 
 $lblTimeout = New-Object System.Windows.Forms.Label
-$lblTimeout.Text = '延迟超时'
+$lblTimeout.Name = 'lblTimeout'
+$lblTimeout.Text = (T 'Timeout')
 $lblTimeout.AutoSize = $true
 $lblTimeout.ForeColor = [Drawing.Color]::FromArgb(71, 85, 105)
 $lblTimeout.Location = New-Object Drawing.Point(530, 54)
@@ -1657,14 +1689,16 @@ $script:TimeoutNum.TextAlign = [System.Windows.Forms.HorizontalAlignment]::Cente
 $toolbar.Controls.Add($script:TimeoutNum)
 
 $lblSec = New-Object System.Windows.Forms.Label
-$lblSec.Text = '秒'
+$lblSec.Name = 'lblSec'
+$lblSec.Text = (T 'Sec')
 $lblSec.AutoSize = $true
 $lblSec.ForeColor = [Drawing.Color]::FromArgb(100, 116, 139)
 $lblSec.Location = New-Object Drawing.Point(648, 54)
 $toolbar.Controls.Add($lblSec)
 
 $lblTopN = New-Object System.Windows.Forms.Label
-$lblTopN.Text = '测速前'
+$lblTopN.Name = 'lblTopN'
+$lblTopN.Text = (T 'TopN')
 $lblTopN.AutoSize = $true
 $lblTopN.ForeColor = [Drawing.Color]::FromArgb(71, 85, 105)
 $lblTopN.Location = New-Object Drawing.Point(682, 54)
@@ -1680,25 +1714,26 @@ $script:TopNum.TextAlign = [System.Windows.Forms.HorizontalAlignment]::Center
 $toolbar.Controls.Add($script:TopNum)
 
 $lblTopUnit = New-Object System.Windows.Forms.Label
-$lblTopUnit.Text = '名'
+$lblTopUnit.Name = 'lblTopUnit'
+$lblTopUnit.Text = (T 'TopUnit')
 $lblTopUnit.AutoSize = $true
 $lblTopUnit.ForeColor = [Drawing.Color]::FromArgb(100, 116, 139)
 $lblTopUnit.Location = New-Object Drawing.Point(788, 54)
 $toolbar.Controls.Add($lblTopUnit)
 
-$script:StartBtn = New-FlatButton '开始测速' $ColGreen 120
+$script:StartBtn = New-FlatButton (T 'Start') $ColGreen 120
 $script:StartBtn.Location = New-Object Drawing.Point((1300 - 16 - 92 - 8 - 72 - 8 - 120), 48)
 $script:StartBtn.Anchor = 'Top,Right'
 $script:StartBtn.FlatAppearance.MouseOverBackColor = [Drawing.Color]::FromArgb(21, 128, 61)
 $toolbar.Controls.Add($script:StartBtn)
 
-$script:StopBtn = New-GhostButton '停止' 72
+$script:StopBtn = New-GhostButton (T 'Stop') 72
 $script:StopBtn.Location = New-Object Drawing.Point((1300 - 16 - 92 - 8 - 72), 48)
 $script:StopBtn.Anchor = 'Top,Right'
 $script:StopBtn.Enabled = $false
 $toolbar.Controls.Add($script:StopBtn)
 
-$script:ExportBtn = New-GhostButton '导出结果' 92
+$script:ExportBtn = New-GhostButton (T 'Export') 92
 $script:ExportBtn.Location = New-Object Drawing.Point((1300 - 16 - 92), 48)
 $script:ExportBtn.Anchor = 'Top,Right'
 $script:ExportBtn.Enabled = $false
@@ -1736,7 +1771,7 @@ $script:Grid.ShowCellToolTips = $true
 
 $colSel = New-Object System.Windows.Forms.DataGridViewCheckBoxColumn
 $colSel.Name = 'sel'
-$colSel.HeaderText = '选'
+$colSel.HeaderText = (T 'ColSel')
 $colSel.Width = 44
 $colSel.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colSel)
@@ -1755,7 +1790,7 @@ $colFlag.Resizable = [System.Windows.Forms.DataGridViewTriState]::False
 
 $colName = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colName.Name = 'name'
-$colName.HeaderText = '节点名称'
+$colName.HeaderText = (T 'ColName')
 $colName.AutoSizeMode = [System.Windows.Forms.DataGridViewAutoSizeColumnMode]::Fill
 $colName.FillWeight = 100
 $colName.MinimumWidth = 220
@@ -1764,42 +1799,42 @@ $colName.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortab
 
 $colProto = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colProto.Name = 'proto'
-$colProto.HeaderText = '协议'
+$colProto.HeaderText = (T 'ColProto')
 $colProto.Width = 118
 $colProto.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colProto)
 
 $colServer = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colServer.Name = 'server'
-$colServer.HeaderText = '服务器'
+$colServer.HeaderText = (T 'ColServer')
 $colServer.Width = 190
 $colServer.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colServer)
 
 $colPort = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colPort.Name = 'port'
-$colPort.HeaderText = '端口'
+$colPort.HeaderText = (T 'ColPort')
 $colPort.Width = 64
 $colPort.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colPort)
 
 $colDelay = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colDelay.Name = 'delay'
-$colDelay.HeaderText = '延迟(ms)'
+$colDelay.HeaderText = (T 'ColDelay')
 $colDelay.Width = 88
 $colDelay.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colDelay)
 
 $colSpeed = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colSpeed.Name = 'speed'
-$colSpeed.HeaderText = '速度(MB/s)'
+$colSpeed.HeaderText = (T 'ColSpeed')
 $colSpeed.Width = 96
 $colSpeed.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colSpeed)
 
 $colStatus = New-Object System.Windows.Forms.DataGridViewTextBoxColumn
 $colStatus.Name = 'status'
-$colStatus.HeaderText = '状态'
+$colStatus.HeaderText = (T 'ColStatus')
 $colStatus.Width = 116
 $colStatus.SortMode = [System.Windows.Forms.DataGridViewColumnSortMode]::NotSortable
 [void]$script:Grid.Columns.Add($colStatus)
@@ -1809,7 +1844,7 @@ $layout.Controls.Add($script:Grid, 0, 1)
 # 右键菜单：复制此节点（链接订阅复制原始链接，YAML 订阅复制节点 YAML 块）
 $script:GridMenu = New-Object System.Windows.Forms.ContextMenuStrip
 $copyItem = New-Object System.Windows.Forms.ToolStripMenuItem
-$copyItem.Text = '复制此节点'
+$copyItem.Text = (T 'CopyNode')
 $copyItem.Add_Click({
     $row = $script:Grid.CurrentRow
     if (-not $row) { return }
@@ -1872,7 +1907,7 @@ $status.BackColor = $ColWhite
 $status.ShowItemToolTips = $true
 
 $script:StatusLabel = New-Object System.Windows.Forms.ToolStripStatusLabel
-$script:StatusLabel.Text = '就绪'
+$script:StatusLabel.Text = (T 'Ready')
 $script:StatusLabel.Spring = $true
 $script:StatusLabel.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
 $script:StatusLabel.ForeColor = [Drawing.Color]::FromArgb(51, 65, 85)
@@ -1892,6 +1927,60 @@ $script:Progress.Value = 0
 [void]$status.Items.Add($script:Progress)
 $bottom.Controls.Add($status, 0, 1)
 
+
+# ---------- 语言切换 ----------
+function Apply-Language {
+    $form.Text = (T 'Title')
+    $title.Text = (T 'AppTitle')
+    $subTitle.Text = (T 'SubTitle')
+    $subTitle.Location = New-Object Drawing.Point((32 + $title.Width), 15)
+    $lblUrl.Text = (T 'Url')
+    $lblFilter.Text = (T 'Filter')
+    $lblSize.Text = (T 'Size')
+    $lblTimeout.Text = (T 'Timeout')
+    $lblSec.Text = (T 'Sec')
+    $lblTopN.Text = (T 'TopN')
+    $lblTopUnit.Text = (T 'TopUnit')
+    if ($script:UrlBox.PasswordChar -eq [char]0) { $script:ShowUrlBtn.Text = (T 'Hide') }
+    else { $script:ShowUrlBtn.Text = (T 'Show') }
+    $script:FetchBtn.Text = (T 'Fetch')
+    $script:SelectAll.Text = (T 'SelectAll')
+    $script:SkipChk.Text = (T 'SkipSpeed')
+    $script:StartBtn.Text = (T 'Start')
+    $script:StopBtn.Text = (T 'Stop')
+    $script:ExportBtn.Text = (T 'Export')
+    $colSel.HeaderText = (T 'ColSel')
+    $colName.HeaderText = (T 'ColName')
+    $colProto.HeaderText = (T 'ColProto')
+    $colServer.HeaderText = (T 'ColServer')
+    $colPort.HeaderText = (T 'ColPort')
+    $colDelay.HeaderText = (T 'ColDelay')
+    $colSpeed.HeaderText = (T 'ColSpeed')
+    $colStatus.HeaderText = (T 'ColStatus')
+    $copyItem.Text = (T 'CopyNode')
+    if (-not $script:Busy) { $script:StatusLabel.Text = (T 'Ready') }
+}
+
+$script:LangCodes = @('zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru')
+$script:LangBox = New-Object System.Windows.Forms.ComboBox
+$script:LangBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
+$script:LangBox.Font = $script:UiFont
+$script:LangBox.Size = New-Object Drawing.Size(150, 28)
+$script:LangBox.Location = New-Object Drawing.Point((1300 - 16 - 150), 9)
+$script:LangBox.Anchor = 'Top,Right'
+foreach ($langName in @('简体中文', '繁體中文', 'English', '日本語', '한국어', 'Deutsch', 'Français', 'Español', 'Português', 'Русский')) {
+    [void]$script:LangBox.Items.Add($langName)
+}
+$script:LangBox.SelectedIndex = [Math]::Max(0, [Array]::IndexOf($script:LangCodes, $script:LangCode))
+$header.Controls.Add($script:LangBox)
+$script:LangBox.Add_SelectedIndexChanged({
+    $idx = $script:LangBox.SelectedIndex
+    if ($idx -lt 0 -or $idx -ge $script:LangCodes.Count) { return }
+    $script:LangCode = $script:LangCodes[$idx]
+    Apply-Language
+    Save-UiSettings
+})
+
 # ---------- 事件 ----------
 $script:Timer = New-Object System.Windows.Forms.Timer
 $script:Timer.Interval = 150
@@ -1901,10 +1990,10 @@ $script:FetchBtn.Add_Click({ Start-Fetch })
 $script:ShowUrlBtn.Add_Click({
     if ($script:UrlBox.PasswordChar -eq [char]0) {
         $script:UrlBox.PasswordChar = '●'
-        $script:ShowUrlBtn.Text = '显示'
+        $script:ShowUrlBtn.Text = (T 'Show')
     } else {
         $script:UrlBox.PasswordChar = [char]0
-        $script:ShowUrlBtn.Text = '隐藏'
+        $script:ShowUrlBtn.Text = (T 'Hide')
     }
 })
 $script:UrlBox.Add_KeyDown({
