@@ -1959,6 +1959,13 @@ function Apply-Language {
     $colStatus.HeaderText = (T 'ColStatus')
     $copyItem.Text = (T 'CopyNode')
     if (-not $script:Busy) { $script:StatusLabel.Text = (T 'Ready') }
+    # 第二行按标签实际宽度顺序排布，避免长文案语言下重叠
+    $x = 380
+    foreach ($pair in @(@($lblSize, 54), @($script:SizeNum, 50), @($lblMB, 54), @($lblTimeout, 54), @($script:TimeoutNum, 50), @($lblSec, 54), @($lblTopN, 54), @($script:TopNum, 50), @($lblTopUnit, 54))) {
+        $ctl = $pair[0]
+        $ctl.Location = New-Object Drawing.Point($x, [int]$pair[1])
+        $x += $ctl.Width + 8
+    }
 }
 
 $script:LangCodes = @('zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru')
@@ -1973,6 +1980,7 @@ foreach ($langName in @('简体中文', '繁體中文', 'English', '日本語', 
 }
 $script:LangBox.SelectedIndex = [Math]::Max(0, [Array]::IndexOf($script:LangCodes, $script:LangCode))
 $header.Controls.Add($script:LangBox)
+Apply-Language
 $script:LangBox.Add_SelectedIndexChanged({
     $idx = $script:LangBox.SelectedIndex
     if ($idx -lt 0 -or $idx -ge $script:LangCodes.Count) { return }
