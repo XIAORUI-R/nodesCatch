@@ -1345,34 +1345,48 @@ try {
                 $body = @{ name = $name } | ConvertTo-Json -Compress
                 Invoke-CoreApi 'PUT' "$api/proxies/GLOBAL" $body 5000 $secret | Out-Null
                 $bytes = $TestMB * 1048576
-                $psi = New-Object Diagnostics.ProcessStartInfo
-                $psi.FileName = 'curl.exe'
-                $psi.Arguments = "--proxy `"http://${proxyUser}:${proxyPass}@127.0.0.1:$MixedPort`" --silent --connect-timeout 5 --speed-limit 102400 --speed-time 5 --output NUL --write-out `"%{http_code},%{size_download},%{speed_download},%{time_starttransfer},%{time_total}`" --max-time $SpeedTimeout `"https://speed.cloudflare.com/__down?bytes=$bytes`""
-                $psi.UseShellExecute = $false
-                $psi.RedirectStandardOutput = $true
-                $psi.RedirectStandardError = $true
-                $psi.CreateNoWindow = $true
-                $cp = [Diagnostics.Process]::Start($psi)
-                $outTask = $cp.StandardOutput.ReadToEndAsync()
-                $errTask = $cp.StandardError.ReadToEndAsync()
-                while (-not $cp.WaitForExit(150)) {
-                    if ($Sync.Stop) {
-                        try { $cp.Kill() } catch { }
+                # Cloudflare 单次请求上限约 50MB，超过返回 403；分块下载累加
+                $chunkMax = 25 * 1048576
+                $sizeDown = 0.0; $timeTotal = 0.0; $ttfb = 0.0; $curlExit = 0; $httpOk = $true
+                $remaining = $bytes
+                while ($remaining -gt 0 -and -not $Sync.Stop) {
+                    $chunk = [math]::Min($chunkMax, $remaining)
+                    $psi = New-Object Diagnostics.ProcessStartInfo
+                    $psi.FileName = 'curl.exe'
+                    $psi.Arguments = "--proxy `"http://${proxyUser}:${proxyPass}@127.0.0.1:$MixedPort`" --silent --connect-timeout 5 --speed-limit 102400 --speed-time 5 --output NUL --write-out `"%{http_code},%{size_download},%{speed_download},%{time_starttransfer},%{time_total}`" --max-time $SpeedTimeout `"https://speed.cloudflare.com/__down?bytes=$chunk`""
+                    $psi.UseShellExecute = $false
+                    $psi.RedirectStandardOutput = $true
+                    $psi.RedirectStandardError = $true
+                    $psi.CreateNoWindow = $true
+                    $cp = [Diagnostics.Process]::Start($psi)
+                    $outTask = $cp.StandardOutput.ReadToEndAsync()
+                    $errTask = $cp.StandardError.ReadToEndAsync()
+                    while (-not $cp.WaitForExit(150)) {
+                        if ($Sync.Stop) {
+                            try { $cp.Kill() } catch { }
+                            break
+                        }
+                    }
+                    $cp.WaitForExit()
+                    $curlOutput = $outTask.Result
+                    $null = $errTask.Result
+                    $curlExit = $cp.ExitCode
+                    $parts = (($curlOutput -join '') -split ',')
+                    if ($parts.Count -eq 5 -and $parts[0] -eq '200' -and [double]$parts[1] -gt 0) {
+                        $sizeDown += [double]::Parse($parts[1], [Globalization.CultureInfo]::InvariantCulture)
+                        $ttfb += [double]::Parse($parts[3], [Globalization.CultureInfo]::InvariantCulture)
+                        $timeTotal += [double]::Parse($parts[4], [Globalization.CultureInfo]::InvariantCulture)
+                    } else {
+                        $httpOk = $false
                         break
                     }
+                    $remaining -= $chunk
+                    if ($curlExit -eq 28) { break }
                 }
-                $cp.WaitForExit()
-                $curlOutput = $outTask.Result
-                $null = $errTask.Result
-                $curlExit = $cp.ExitCode
-                $parts = (($curlOutput -join '') -split ',')
                 if ($Sync.Stop) {
                     $speedState = '已停止'
-                } elseif ($parts.Count -eq 5 -and $parts[0] -eq '200' -and [double]$parts[1] -gt 0 -and ($curlExit -eq 0 -or $curlExit -eq 28)) {
-                    $sizeDown = [double]::Parse($parts[1], [Globalization.CultureInfo]::InvariantCulture)
-                    $speedDown = [double]::Parse($parts[2], [Globalization.CultureInfo]::InvariantCulture)
-                    $ttfb = [double]::Parse($parts[3], [Globalization.CultureInfo]::InvariantCulture)
-                    $timeTotal = [double]::Parse($parts[4], [Globalization.CultureInfo]::InvariantCulture)
+                } elseif ($httpOk -and $sizeDown -gt 0 -and ($curlExit -eq 0 -or $curlExit -eq 28)) {
+                    $speedDown = $(if ($timeTotal -gt 0) { $sizeDown / $timeTotal } else { 0 })
                     $effective = $timeTotal - $ttfb
                     if ($effective -ge 0.5) {
                         $speed = $sizeDown / $effective / 1048576
