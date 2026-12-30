@@ -21,16 +21,16 @@ $ConfigPath = Join-Path $Root 'nodeConfig.json'
 # ---------- 界面多语言 ----------
 $script:LangCode = 'zh-CN'
 $script:LangTable = @{
-    'zh-CN' = @{ Title = '节点自动测速工具(nodesCatch) - V2.2'; AppTitle = '节点自动测速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '订阅链接'; Show = '显示'; Hide = '隐藏'; Fetch = '拉取节点'; Filter = '筛选'; SelectAll = '全选'; SkipSpeed = '仅测延迟'; Size = '测速大小'; Timeout = '延迟超时'; Sec = '秒'; TopN = '测速前'; TopUnit = '名'; Start = '开始测速'; Stop = '停止'; Export = '导出结果'; ColSel = '选'; ColName = '节点名称'; ColProto = '协议'; ColServer = '服务器'; ColPort = '端口'; ColDelay = '延迟(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状态'; CopyNode = '复制此节点'; Ready = '就绪' }
-    'zh-TW' = @{ Title = '節點自動測速工具(nodesCatch) - V2.2'; AppTitle = '節點自動測速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 內核  ·  支援 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '訂閱連結'; Show = '顯示'; Hide = '隱藏'; Fetch = '拉取節點'; Filter = '篩選'; SelectAll = '全選'; SkipSpeed = '僅測延遲'; Size = '測速大小'; Timeout = '延遲逾時'; Sec = '秒'; TopN = '測速前'; TopUnit = '名'; Start = '開始測速'; Stop = '停止'; Export = '匯出結果'; ColSel = '選'; ColName = '節點名稱'; ColProto = '協議'; ColServer = '伺服器'; ColPort = '連接埠'; ColDelay = '延遲(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '狀態'; CopyNode = '複製此節點'; Ready = '就緒' }
-    'en' = @{ Title = 'Node Speed Test (nodesCatch) - V2.2'; AppTitle = 'Node Speed Test'; SubTitle = 'nodesCatch V2.2  ·  mihomo core  ·  Supports VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Subscription URL'; Show = 'Show'; Hide = 'Hide'; Fetch = 'Fetch Nodes'; Filter = 'Filter'; SelectAll = 'Select All'; SkipSpeed = 'Latency Only'; Size = 'Test Size'; Timeout = 'Latency Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodes'; Start = 'Start Test'; Stop = 'Stop'; Export = 'Export Results'; ColSel = 'Sel'; ColName = 'Node Name'; ColProto = 'Protocol'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latency (ms)'; ColSpeed = 'Speed (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copy This Node'; Ready = 'Ready' }
-    'ja' = @{ Title = 'ノード自動速度テスト (nodesCatch) - V2.2'; AppTitle = 'ノード自動速度テスト'; SubTitle = 'nodesCatch V2.2  ·  mihomo コア  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 対応'; Url = 'サブスクリプションURL'; Show = '表示'; Hide = '非表示'; Fetch = 'ノード取得'; Filter = 'フィルター'; SelectAll = 'すべて選択'; SkipSpeed = '遅延のみ'; Size = 'テストサイズ'; Timeout = '遅延タイムアウト'; Sec = '秒'; TopN = '速度テスト上位'; TopUnit = '件'; Start = 'テスト開始'; Stop = '停止'; Export = '結果をエクスポート'; ColSel = '選択'; ColName = 'ノード名'; ColProto = 'プロトコル'; ColServer = 'サーバー'; ColPort = 'ポート'; ColDelay = '遅延(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状態'; CopyNode = 'このノードをコピー'; Ready = '準備完了' }
-    'ko' = @{ Title = '노드 자동 속도 테스트 (nodesCatch) - V2.2'; AppTitle = '노드 자동 속도 테스트'; SubTitle = 'nodesCatch V2.2  ·  mihomo 코어  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 지원'; Url = '구독 링크'; Show = '표시'; Hide = '숨기기'; Fetch = '노드 가져오기'; Filter = '필터'; SelectAll = '모두 선택'; SkipSpeed = '지연만 측정'; Size = '테스트 크기'; Timeout = '지연 제한 시간'; Sec = '초'; TopN = '속도 측정 상위'; TopUnit = '개'; Start = '테스트 시작'; Stop = '중지'; Export = '결과 내보내기'; ColSel = '선택'; ColName = '노드 이름'; ColProto = '프로토콜'; ColServer = '서버'; ColPort = '포트'; ColDelay = '지연(ms)'; ColSpeed = '속도(MB/s)'; ColStatus = '상태'; CopyNode = '이 노드 복사'; Ready = '준비 완료' }
-    'de' = @{ Title = 'Knoten-Geschwindigkeitstest (nodesCatch) - V2.2'; AppTitle = 'Knoten-Geschwindigkeitstest'; SubTitle = 'nodesCatch V2.2  ·  mihomo-Kern  ·  Unterstützt VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Abo-Link'; Show = 'Anzeigen'; Hide = 'Ausblenden'; Fetch = 'Knoten laden'; Filter = 'Filter'; SelectAll = 'Alle auswählen'; SkipSpeed = 'Nur Latenz'; Size = 'Testgröße'; Timeout = 'Latenz-Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'Knoten'; Start = 'Test starten'; Stop = 'Stopp'; Export = 'Ergebnisse exportieren'; ColSel = 'Ausw.'; ColName = 'Knotenname'; ColProto = 'Protokoll'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latenz (ms)'; ColSpeed = 'Geschwindigkeit (MB/s)'; ColStatus = 'Status'; CopyNode = 'Diesen Knoten kopieren'; Ready = 'Bereit' }
-    'fr' = @{ Title = 'Test de vitesse des nœuds (nodesCatch) - V2.2'; AppTitle = 'Test de vitesse des nœuds'; SubTitle = 'nodesCatch V2.2  ·  noyau mihomo  ·  Prend en charge VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Lien d''abonnement'; Show = 'Afficher'; Hide = 'Masquer'; Fetch = 'Récupérer les nœuds'; Filter = 'Filtre'; SelectAll = 'Tout sélectionner'; SkipSpeed = 'Latence uniquement'; Size = 'Taille du test'; Timeout = 'Délai de latence'; Sec = 's'; TopN = 'Top'; TopUnit = 'nœuds'; Start = 'Démarrer le test'; Stop = 'Arrêter'; Export = 'Exporter les résultats'; ColSel = 'Sél.'; ColName = 'Nom du nœud'; ColProto = 'Protocole'; ColServer = 'Serveur'; ColPort = 'Port'; ColDelay = 'Latence (ms)'; ColSpeed = 'Vitesse (Mo/s)'; ColStatus = 'État'; CopyNode = 'Copier ce nœud'; Ready = 'Prêt' }
-    'es' = @{ Title = 'Prueba de velocidad de nodos (nodesCatch) - V2.2'; AppTitle = 'Prueba de velocidad de nodos'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Compatible con VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Enlace de suscripción'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Obtener nodos'; Filter = 'Filtro'; SelectAll = 'Seleccionar todo'; SkipSpeed = 'Solo latencia'; Size = 'Tamaño'; Timeout = 'Límite latencia'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodos'; Start = 'Iniciar prueba'; Stop = 'Detener'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nombre del nodo'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Puerto'; ColDelay = 'Latencia (ms)'; ColSpeed = 'Velocidad (MB/s)'; ColStatus = 'Estado'; CopyNode = 'Copiar este nodo'; Ready = 'Listo' }
+    'zh-CN' = @{ Title = '节点自动测速工具(nodesCatch) - V2.2'; AppTitle = '节点自动测速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 内核  ·  支持 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '订阅链接'; Show = '显示'; Hide = '隐藏'; History = '历史'; ClearHistory = '清空历史'; NoHistory = '暂无历史链接'; Fetch = '拉取节点'; Filter = '筛选'; SelectAll = '全选'; SkipSpeed = '仅测延迟'; Size = '测速大小'; Timeout = '延迟超时'; Sec = '秒'; TopN = '测速前'; TopUnit = '名'; Start = '开始测速'; Stop = '停止'; Export = '导出结果'; ColSel = '选'; ColName = '节点名称'; ColProto = '协议'; ColServer = '服务器'; ColPort = '端口'; ColDelay = '延迟(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状态'; CopyNode = '复制此节点'; Ready = '就绪' }
+    'zh-TW' = @{ Title = '節點自動測速工具(nodesCatch) - V2.2'; AppTitle = '節點自動測速工具'; SubTitle = 'nodesCatch V2.2  ·  mihomo 內核  ·  支援 VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = '訂閱連結'; Show = '顯示'; Hide = '隱藏'; History = '歷史'; ClearHistory = '清空歷史'; NoHistory = '暫無歷史連結'; Fetch = '拉取節點'; Filter = '篩選'; SelectAll = '全選'; SkipSpeed = '僅測延遲'; Size = '測速大小'; Timeout = '延遲逾時'; Sec = '秒'; TopN = '測速前'; TopUnit = '名'; Start = '開始測速'; Stop = '停止'; Export = '匯出結果'; ColSel = '選'; ColName = '節點名稱'; ColProto = '協議'; ColServer = '伺服器'; ColPort = '連接埠'; ColDelay = '延遲(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '狀態'; CopyNode = '複製此節點'; Ready = '就緒' }
+    'en' = @{ Title = 'Node Speed Test (nodesCatch) - V2.2'; AppTitle = 'Node Speed Test'; SubTitle = 'nodesCatch V2.2  ·  mihomo core  ·  Supports VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Subscription URL'; Show = 'Show'; Hide = 'Hide'; History = 'History'; ClearHistory = 'Clear history'; NoHistory = 'No history yet'; Fetch = 'Fetch Nodes'; Filter = 'Filter'; SelectAll = 'Select All'; SkipSpeed = 'Latency Only'; Size = 'Test Size'; Timeout = 'Latency Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodes'; Start = 'Start Test'; Stop = 'Stop'; Export = 'Export Results'; ColSel = 'Sel'; ColName = 'Node Name'; ColProto = 'Protocol'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latency (ms)'; ColSpeed = 'Speed (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copy This Node'; Ready = 'Ready' }
+    'ja' = @{ Title = 'ノード自動速度テスト (nodesCatch) - V2.2'; AppTitle = 'ノード自動速度テスト'; SubTitle = 'nodesCatch V2.2  ·  mihomo コア  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 対応'; Url = 'サブスクリプションURL'; Show = '表示'; Hide = '非表示'; History = '履歴'; ClearHistory = '履歴を消去'; NoHistory = '履歴なし'; Fetch = 'ノード取得'; Filter = 'フィルター'; SelectAll = 'すべて選択'; SkipSpeed = '遅延のみ'; Size = 'テストサイズ'; Timeout = '遅延タイムアウト'; Sec = '秒'; TopN = '速度テスト上位'; TopUnit = '件'; Start = 'テスト開始'; Stop = '停止'; Export = '結果をエクスポート'; ColSel = '選択'; ColName = 'ノード名'; ColProto = 'プロトコル'; ColServer = 'サーバー'; ColPort = 'ポート'; ColDelay = '遅延(ms)'; ColSpeed = '速度(MB/s)'; ColStatus = '状態'; CopyNode = 'このノードをコピー'; Ready = '準備完了' }
+    'ko' = @{ Title = '노드 자동 속도 테스트 (nodesCatch) - V2.2'; AppTitle = '노드 자동 속도 테스트'; SubTitle = 'nodesCatch V2.2  ·  mihomo 코어  ·  VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks 지원'; Url = '구독 링크'; Show = '표시'; Hide = '숨기기'; History = '기록'; ClearHistory = '기록 지우기'; NoHistory = '기록 없음'; Fetch = '노드 가져오기'; Filter = '필터'; SelectAll = '모두 선택'; SkipSpeed = '지연만 측정'; Size = '테스트 크기'; Timeout = '지연 제한 시간'; Sec = '초'; TopN = '속도 측정 상위'; TopUnit = '개'; Start = '테스트 시작'; Stop = '중지'; Export = '결과 내보내기'; ColSel = '선택'; ColName = '노드 이름'; ColProto = '프로토콜'; ColServer = '서버'; ColPort = '포트'; ColDelay = '지연(ms)'; ColSpeed = '속도(MB/s)'; ColStatus = '상태'; CopyNode = '이 노드 복사'; Ready = '준비 완료' }
+    'de' = @{ Title = 'Knoten-Geschwindigkeitstest (nodesCatch) - V2.2'; AppTitle = 'Knoten-Geschwindigkeitstest'; SubTitle = 'nodesCatch V2.2  ·  mihomo-Kern  ·  Unterstützt VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Abo-Link'; Show = 'Anzeigen'; Hide = 'Ausblenden'; History = 'Verlauf'; ClearHistory = 'Verlauf löschen'; NoHistory = 'Kein Verlauf'; Fetch = 'Knoten laden'; Filter = 'Filter'; SelectAll = 'Alle auswählen'; SkipSpeed = 'Nur Latenz'; Size = 'Testgröße'; Timeout = 'Latenz-Timeout'; Sec = 's'; TopN = 'Top'; TopUnit = 'Knoten'; Start = 'Test starten'; Stop = 'Stopp'; Export = 'Ergebnisse exportieren'; ColSel = 'Ausw.'; ColName = 'Knotenname'; ColProto = 'Protokoll'; ColServer = 'Server'; ColPort = 'Port'; ColDelay = 'Latenz (ms)'; ColSpeed = 'Geschwindigkeit (MB/s)'; ColStatus = 'Status'; CopyNode = 'Diesen Knoten kopieren'; Ready = 'Bereit' }
+    'fr' = @{ Title = 'Test de vitesse des nœuds (nodesCatch) - V2.2'; AppTitle = 'Test de vitesse des nœuds'; SubTitle = 'nodesCatch V2.2  ·  noyau mihomo  ·  Prend en charge VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Lien d''abonnement'; Show = 'Afficher'; Hide = 'Masquer'; History = 'Historique'; ClearHistory = 'Effacer l''historique'; NoHistory = 'Aucun historique'; Fetch = 'Récupérer les nœuds'; Filter = 'Filtre'; SelectAll = 'Tout sélectionner'; SkipSpeed = 'Latence uniquement'; Size = 'Taille du test'; Timeout = 'Délai de latence'; Sec = 's'; TopN = 'Top'; TopUnit = 'nœuds'; Start = 'Démarrer le test'; Stop = 'Arrêter'; Export = 'Exporter les résultats'; ColSel = 'Sél.'; ColName = 'Nom du nœud'; ColProto = 'Protocole'; ColServer = 'Serveur'; ColPort = 'Port'; ColDelay = 'Latence (ms)'; ColSpeed = 'Vitesse (Mo/s)'; ColStatus = 'État'; CopyNode = 'Copier ce nœud'; Ready = 'Prêt' }
+    'es' = @{ Title = 'Prueba de velocidad de nodos (nodesCatch) - V2.2'; AppTitle = 'Prueba de velocidad de nodos'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Compatible con VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Enlace de suscripción'; Show = 'Mostrar'; Hide = 'Ocultar'; History = 'Histórico'; ClearHistory = 'Limpar histórico'; NoHistory = 'Sem histórico'; History = 'Historial'; ClearHistory = 'Borrar historial'; NoHistory = 'Sin historial'; Fetch = 'Obtener nodos'; Filter = 'Filtro'; SelectAll = 'Seleccionar todo'; SkipSpeed = 'Solo latencia'; Size = 'Tamaño'; Timeout = 'Límite latencia'; Sec = 's'; TopN = 'Top'; TopUnit = 'nodos'; Start = 'Iniciar prueba'; Stop = 'Detener'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nombre del nodo'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Puerto'; ColDelay = 'Latencia (ms)'; ColSpeed = 'Velocidad (MB/s)'; ColStatus = 'Estado'; CopyNode = 'Copiar este nodo'; Ready = 'Listo' }
     'pt' = @{ Title = 'Teste de velocidade de nós (nodesCatch) - V2.2'; AppTitle = 'Teste de velocidade de nós'; SubTitle = 'nodesCatch V2.2  ·  núcleo mihomo  ·  Suporta VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Link de assinatura'; Show = 'Mostrar'; Hide = 'Ocultar'; Fetch = 'Buscar nós'; Filter = 'Filtro'; SelectAll = 'Selecionar tudo'; SkipSpeed = 'Somente latência'; Size = 'Tamanho'; Timeout = 'Limite latência'; Sec = 's'; TopN = 'Top'; TopUnit = 'nós'; Start = 'Iniciar teste'; Stop = 'Parar'; Export = 'Exportar resultados'; ColSel = 'Sel.'; ColName = 'Nome do nó'; ColProto = 'Protocolo'; ColServer = 'Servidor'; ColPort = 'Porta'; ColDelay = 'Latência (ms)'; ColSpeed = 'Velocidade (MB/s)'; ColStatus = 'Status'; CopyNode = 'Copiar este nó'; Ready = 'Pronto' }
-    'ru' = @{ Title = 'Тест скорости узлов (nodesCatch) - V2.2'; AppTitle = 'Тест скорости узлов'; SubTitle = 'nodesCatch V2.2  ·  ядро mihomo  ·  Поддерживает VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Ссылка подписки'; Show = 'Показать'; Hide = 'Скрыть'; Fetch = 'Получить узлы'; Filter = 'Фильтр'; SelectAll = 'Выбрать все'; SkipSpeed = 'Только задержка'; Size = 'Размер теста'; Timeout = 'Тайм-аут задержки'; Sec = 'с'; TopN = 'Топ'; TopUnit = 'узлов'; Start = 'Начать тест'; Stop = 'Стоп'; Export = 'Экспорт результатов'; ColSel = 'Выб.'; ColName = 'Имя узла'; ColProto = 'Протокол'; ColServer = 'Сервер'; ColPort = 'Порт'; ColDelay = 'Задержка (мс)'; ColSpeed = 'Скорость (МБ/с)'; ColStatus = 'Статус'; CopyNode = 'Копировать этот узел'; Ready = 'Готово' }
+    'ru' = @{ Title = 'Тест скорости узлов (nodesCatch) - V2.2'; AppTitle = 'Тест скорости узлов'; SubTitle = 'nodesCatch V2.2  ·  ядро mihomo  ·  Поддерживает VLESS-REALITY / Hysteria2 / TUIC / VMess / Trojan / Shadowsocks'; Url = 'Ссылка подписки'; Show = 'Показать'; Hide = 'Скрыть'; History = 'История'; ClearHistory = 'Очистить историю'; NoHistory = 'История пуста'; Fetch = 'Получить узлы'; Filter = 'Фильтр'; SelectAll = 'Выбрать все'; SkipSpeed = 'Только задержка'; Size = 'Размер теста'; Timeout = 'Тайм-аут задержки'; Sec = 'с'; TopN = 'Топ'; TopUnit = 'узлов'; Start = 'Начать тест'; Stop = 'Стоп'; Export = 'Экспорт результатов'; ColSel = 'Выб.'; ColName = 'Имя узла'; ColProto = 'Протокол'; ColServer = 'Сервер'; ColPort = 'Порт'; ColDelay = 'Задержка (мс)'; ColSpeed = 'Скорость (МБ/с)'; ColStatus = 'Статус'; CopyNode = 'Копировать этот узел'; Ready = 'Готово' }
 }
 function T([string]$key) {
     $tbl = $script:LangTable[$script:LangCode]
@@ -450,6 +450,7 @@ $script:InitWinH = 0
 $script:InitWinX = -1
 $script:InitWinY = -1
 $script:PendingFetchUrl = ''
+$script:SubHistory = @()
 $script:PrevResults = @{}
 $script:HistoryLoaded = $false
 
@@ -458,6 +459,12 @@ if (Test-Path -LiteralPath $ConfigPath) {
         $cfg = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
         $sub = @($cfg.subItem | Where-Object { $_.enabled -and $_.url }) | Select-Object -First 1
         if ($sub) { $script:InitUrl = [string]$sub.url }
+        if ($cfg.subHistory) {
+            $script:SubHistory = @($cfg.subHistory | Where-Object { $_.url } | ForEach-Object { [pscustomobject]@{ url = [string]$_.url; at = [string]$_.at } })
+        }
+        if ($script:InitUrl -and -not ($script:SubHistory | Where-Object { $_.url -eq $script:InitUrl })) {
+            $script:SubHistory = @([pscustomobject]@{ url = $script:InitUrl; at = '' }) + $script:SubHistory
+        }
         if ($cfg.Timeout) {
             $t = 0
             if ([int]::TryParse([string]$cfg.Timeout, [ref]$t) -and $t -ge 1 -and $t -le 60) { $script:InitTimeout = $t }
@@ -910,13 +917,18 @@ function Save-SubUrl([string]$url) {
         if (-not $cfg.subItem -or @($cfg.subItem).Count -eq 0) { return }
         $item = @($cfg.subItem | Where-Object { $_.enabled -and $_.url }) | Select-Object -First 1
         if (-not $item) { $item = @($cfg.subItem)[0] }
-        if ([string]$item.url -eq $url) { return }
+
         $bak = $ConfigPath + '.bak'
         if (-not (Test-Path -LiteralPath $bak)) {
             [IO.File]::WriteAllText($bak, $raw, (New-Object Text.UTF8Encoding($false)))
         }
         $item.url = $url
         if ($null -eq $item.enabled) { $item.enabled = $true }
+        $now = Get-Date -Format 'yyyy-MM-dd HH:mm'
+        $script:SubHistory = @([pscustomobject]@{ url = $url; at = $now }) + @($script:SubHistory | Where-Object { $_.url -ne $url })
+        if ($script:SubHistory.Count -gt 20) { $script:SubHistory = $script:SubHistory[0..19] }
+        if ($cfg.PSObject.Properties.Name -contains 'subHistory') { $cfg.subHistory = $script:SubHistory }
+        else { $cfg | Add-Member -NotePropertyName 'subHistory' -NotePropertyValue $script:SubHistory }
         $json = $cfg | ConvertTo-Json -Depth 12
         [IO.File]::WriteAllText($ConfigPath, $json, (New-Object Text.UTF8Encoding($false)))
         Add-Log (T 'LogSubSaved') 'info'
@@ -1975,13 +1987,18 @@ $toolbar.Controls.Add($lblUrl)
 
 $script:UrlBox = New-Object System.Windows.Forms.TextBox
 $script:UrlBox.Location = New-Object Drawing.Point(82, 11)
-$script:UrlBox.Size = New-Object Drawing.Size((1300 - 82 - 16 - 104 - 10 - 64), 28)
+$script:UrlBox.Size = New-Object Drawing.Size((1300 - 82 - 16 - 104 - 10 - 64 - 72), 28)
 $script:UrlBox.Anchor = 'Top,Left,Right'
 $script:UrlBox.Font = New-Object Drawing.Font('Microsoft YaHei UI', 9.5)
 $script:UrlBox.BorderStyle = [System.Windows.Forms.BorderStyle]::FixedSingle
 $script:UrlBox.PasswordChar = '●'
 $script:UrlBox.Text = $script:InitUrl
 $toolbar.Controls.Add($script:UrlBox)
+
+$script:HistoryBtn = New-GhostButton (T 'History') 64
+$script:HistoryBtn.Location = New-Object Drawing.Point((1300 - 16 - 104 - 8 - 56 - 8 - 64), 9)
+$script:HistoryBtn.Anchor = 'Top,Right'
+$toolbar.Controls.Add($script:HistoryBtn)
 
 $script:ShowUrlBtn = New-GhostButton (T 'Show') 56
 $script:ShowUrlBtn.Location = New-Object Drawing.Point((1300 - 16 - 104 - 8 - 56), 9)
@@ -2326,6 +2343,7 @@ function Apply-Language {
     if ($script:UrlBox.PasswordChar -eq [char]0) { $script:ShowUrlBtn.Text = (T 'Hide') }
     else { $script:ShowUrlBtn.Text = (T 'Show') }
     $script:FetchBtn.Text = (T 'Fetch')
+    $script:HistoryBtn.Text = (T 'History')
     $script:SelectAll.Text = (T 'SelectAll')
     $script:SkipChk.Text = (T 'SkipSpeed')
     $script:StartBtn.Text = (T 'Start')
@@ -2389,6 +2407,46 @@ $script:ShowUrlBtn.Add_Click({
         $script:ShowUrlBtn.Text = (T 'Hide')
     }
 })
+$script:HistoryBtn.Add_Click({
+    $menu = New-Object System.Windows.Forms.ContextMenuStrip
+    if (-not $script:SubHistory -or $script:SubHistory.Count -eq 0) {
+        $none = $menu.Items.Add((T 'NoHistory'))
+        $none.Enabled = $false
+    } else {
+        foreach ($h in $script:SubHistory) {
+            $label = $h.url
+            try {
+                $u = [Uri]$h.url
+                $label = $u.Host
+                if ($u.AbsolutePath -and $u.AbsolutePath.Length -gt 1) {
+                    $seg = $u.AbsolutePath.Trim('/')
+                    if ($seg.Length -gt 12) { $seg = $seg.Substring(0, 12) + '…' }
+                    $label += '/' + $seg
+                }
+            } catch { }
+            if ($h.at) { $label += '  ·  ' + $h.at }
+            if ($h.url -eq $script:UrlBox.Text.Trim()) { $label = '✓ ' + $label }
+            $mi = $menu.Items.Add($label)
+            $mi.Tag = $h.url
+            $mi.Add_Click({ $script:UrlBox.Text = [string]$this.Tag })
+        }
+        [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
+        $clear = $menu.Items.Add((T 'ClearHistory'))
+        $clear.Add_Click({
+            $script:SubHistory = @()
+            try {
+                $raw = [IO.File]::ReadAllText($ConfigPath, [Text.Encoding]::UTF8)
+                $cfg = $raw | ConvertFrom-Json
+                if ($cfg.PSObject.Properties.Name -contains 'subHistory') {
+                    $cfg.subHistory = @()
+                    [IO.File]::WriteAllText($ConfigPath, ($cfg | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding($false)))
+                }
+            } catch { }
+        })
+    }
+    $menu.Show($script:HistoryBtn, (New-Object Drawing.Point(0, $script:HistoryBtn.Height)))
+})
+
 $script:UrlBox.Add_KeyDown({
     param($sender, $e)
     if ($e.KeyCode -eq [System.Windows.Forms.Keys]::Enter) {
